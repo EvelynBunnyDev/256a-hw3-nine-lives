@@ -48,18 +48,19 @@
 
   // ---------- document-layer helpers (run even if the toy breaks) ----------
   (function videoEmbed() {
-    var v = document.querySelector(".video[data-youtube]");
-    if (!v) return;
-    var id = (v.getAttribute("data-youtube") || "").trim();
-    if (!id) return;
-    var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0";
-    f.title = "nine lives — demo and mini-performance";
-    f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
-    f.allowFullscreen = true;
-    f.loading = "lazy";
-    v.innerHTML = "";
-    v.appendChild(f);
+    document.querySelectorAll(".video[data-youtube]").forEach(function (v) {
+      var id = (v.getAttribute("data-youtube") || "").trim();
+      if (!id) return;
+      var fallback = v.querySelector("video");
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0";
+      f.title = (fallback && fallback.getAttribute("aria-label")) || "nine lives";
+      f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.loading = "lazy";
+      v.innerHTML = "";
+      v.appendChild(f);
+    });
   })();
 
   function placeholderFor(img) {
