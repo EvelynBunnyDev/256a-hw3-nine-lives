@@ -11,5 +11,6 @@ cp $R/code/*.ck $R/code/README.md $R/web/code/; cp $R/code/sets/*.txt $R/web/cod
 mkdir -p $R/web/code/mockups; cp $R/code/mockups/sketches.ck $R/web/code/mockups/
 T=$(mktemp -d); mkdir -p $T/nine-lives/sets $T/nine-lives/shots $T/nine-lives/tools
 cp $R/code/*.ck $R/code/README.md $R/web/manual.html $T/nine-lives/; cp $R/code/sets/*.txt $T/nine-lives/sets/; cp $R/code/tools/*.swift $T/nine-lives/tools/
+mkdir -p $T/nine-lives/mockups; cp $R/code/mockups/sketches.ck $T/nine-lives/mockups/
 (cd $T && rm -f $R/web/nine-lives-code.zip && zip -qr $R/web/nine-lives-code.zip nine-lives)
 rm -rf $T
