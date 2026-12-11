@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nine lives</title>
+<meta name="description" content="nine lives — an audiovisual step sequencer for a rooftop of cats. music 256a, hw3, ccrma, fall 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     nine lives — hw3 webpage (music 256a, ccrma)
+     evelyn: things only you can fill in are marked TODO(evelyn).
+     grep for "TODO(evelyn)" before you submit the url to canvas.
+     ============================================================ -->
+
+<a class="skip" href="#doc">skip to the plain version</a>
+
+<!-- ======================= play layer ======================= -->
+<section id="play" aria-label="the windowsill (a small toy; optional)">
+  <nav class="quick" aria-label="jump to">
+    <a href="#video">video</a>
+    <a href="#how-to-run">how to run</a>
+    <a href="#download">download</a>
+    <a href="manual.html">user manual</a>
+    <a href="#system-design">system design</a>
+  </nav>
+
+  <button id="moon" class="moon" type="button" aria-label="the moon. click to change the time of night">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle class="moon-disc" cx="20" cy="20" r="14"/>
+      <circle class="moon-charge" cx="20" cy="20" r="18" pathLength="9"/>
+    </svg>
+  </button>
+
+  <button id="mute" class="mute" type="button" aria-pressed="false">sound: on</button>
+
+  <svg id="roof" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g id="skyline"></g>
+    <g id="cats"></g>
+    <circle id="laser" r="5" cx="-20" cy="-20"/>
+  </svg>
+
+  <p class="tagline">nine lives — a sequencer for cats who rave.</p>
+  <p id="whisper" class="whisper" aria-live="polite"></p>
+  <p id="counter" class="counter" aria-live="polite" title="lives found on this page">1/9</p>
+  <p id="toast" class="toast" aria-live="polite"></p>
+  <a class="down" href="#doc">↓ the plain version<span class="long"> (video, code, everything)</span></a>
+</section>
+
+<!-- ======================= document layer ======================= -->
+<main id="doc">
+
+<header class="doc-head">
+  <p class="eyebrow">music 256a · hw3 · ccrma · fall 2026 · evelyn song</p>
+  <h1>nine lives</h1>
+  <p class="lede">an audiovisual step sequencer for a windowsill of cats, written in chuck + chugl.</p>
+  <div class="lane-tools">
+    <span class="lane-count" id="lane-count" aria-live="polite"><b>0</b>/15 lanes open</span>
+    <button type="button" id="open-all" aria-pressed="false">open everything</button>
+    <span>click a lane to open it.</span>
+  </div>
+</header>
+
+<section id="about" class="sec">
+  <h2><span class="n">01</span> name + description</h2>
+  <div class="body">
+    <p><strong>nine lives</strong> is a step sequencer that lives on a hong kong windowsill at night. every cat is a track. the only light in the scene is their eyes, and an eye only glows while its cat is making sound — so the light you see is the music you hear.</p>
+    <p>you start in the dark with one cat and a kick drum. you program it by tapping the 16 paw prints on the floor below the sill. the other eight “lives” are hidden mechanics — wake a sleeping cat, wave a laser pointer, knead, type <kbd>meow</kbd>, find the catnip — and each one adds a layer and a section of the song. the night builds until the moon fills up, everything goes quiet except the eyes for one bar, and the chords drop. then the sky gets light and the cats fall asleep one at a time, which is also how the track ends.</p>
+    <p>so it’s a sequencer with the shape of a set built in: doors open → build → drop → dawn. 150 bpm, half-time drums, f major, all synthesized in chuck.</p>
+  </div>
+</section>
+
+<section id="video" class="sec">
+  <h2><span class="n">02</span> video</h2>
+  <div class="body">
+    <div class="video" data-youtube="eMxJ5waU4YM">
+      <!-- fallback if javascript is off: the page plays the recording itself -->
+      <video controls preload="metadata" playsinline poster="assets/screenshots/05-the-drop.png" src="performances/nine-lives-web.mp4" aria-label="nine lives — demo and mini-performance"></video>
+    </div>
+    <p class="cap">demo + mini-performance, about a minute and a half. <a href="https://youtu.be/eMxJ5waU4YM">watch on youtube</a>. one take: doors open → laser build → the drop → dawn. sound on.</p>
+    <h3>watch the screen recordings</h3>
+    <ul class="plain">
+      <li><a href="performances/nine-lives-web.mp4">nine lives</a> — the set in the demo.</li>
+      <li><a href="performances/kowloon-express-web.mp4">kowloon express</a> — the second set.</li>
+      <li><a href="performances/jingle-bells-web.mp4">jingle bells</a> — a winter night: the whole band is up, and the knobs get turned live — tempo on the moon, voices on the cats (hat → sleigh bells, meow → glockenspiel, chip → music box), voicings on the paws — then the sunrise.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="listen" class="sec">
+  <h2><span class="n">03</span> listen — three performances</h2>
+  <div class="body">
+    <p>three takes, recorded straight off the master bus (<code>WvOut</code>, no editing). each is a saved set in <code>sets/</code> — replay one with <code>chuck main.ck:auto:&lt;set&gt;</code>.</p>
+    <figure class="audio"><figcaption><strong>nine lives</strong> — the set in the video. 150 bpm, half-time, bb–c–am–dm.</figcaption>
+      <audio controls preload="none" src="performances/nine-lives.m4a"></audio></figure>
+    <figure class="audio"><figcaption><strong>kowloon express</strong> — the second set. 160 bpm, four-on-the-floor, dm–bb–f–c, stuttered meows. an original in the spirit of ninajirachi’s bright, glitchy club pop — her palette, none of her notes. not a cover.</figcaption>
+      <audio controls preload="none" src="performances/kowloon-express.m4a"></audio></figure>
+    <figure class="audio"><figcaption><strong>jingle bells</strong> — the tune is james lord pierpont’s (1857, public domain), as a four-bar melody for the siamese. everyone starts awake; the take turns one control at a time — tempo 56 → 66 → 74 on the moon, three cats switch voices, the chord paws go stab → held → swell — and ends at sunrise. a christmas tree across the harbour, garlands on the rod; the star and the lights only shine while the bells ring.</figcaption>
+      <audio controls preload="none" src="performances/jingle-bells.m4a"></audio></figure>
+  </div>
+</section>
+
+<section id="screenshots" class="sec">
+  <h2><span class="n">04</span> screenshots</h2>
+  <div class="body shots">
+    <figure><img src="assets/screenshots/01-doors-open.png" alt="one pair of eyes on a hong kong windowsill; the other cats are dark shapes" loading="lazy"><figcaption>01 · doors open. one cat, one row, 1 am.</figcaption></figure>
+    <figure><img src="assets/screenshots/02-the-band.png" alt="seven cats awake, the paw grid lit in their eye colors, the city and observation wheel behind" loading="lazy"><figcaption>02 · the band. every lit paw is a step; every eye is a track.</figcaption></figure>
+    <figure><img src="assets/screenshots/03-laser-pointer.png" alt="a red laser dot above the cats, every head turned toward it" loading="lazy"><figcaption>03 · laser pointer. x = filter cutoff; let go and they pounce.</figcaption></figure>
+    <figure><img src="assets/screenshots/04-only-eyes.png" alt="near-black frame with only cat eyes visible" loading="lazy"><figcaption>04 · the break. one bar of silence, only eyes.</figcaption></figure>
+    <figure><img src="assets/screenshots/05-the-drop.png" alt="the full moon glowing, pink at the horizon, every eye blooming" loading="lazy"><figcaption>05 · the drop. open supersaws, wobbling bass.</figcaption></figure>
+    <figure><img src="assets/screenshots/06-catnip.png" alt="violet saturated sky during the catnip phrase" loading="lazy"><figcaption>06 · catnip. bitcrush + pitch wobble for one phrase.</figcaption></figure>
+    <figure><img src="assets/screenshots/07-dawn.png" alt="pastel dawn sky over the hong kong skyline, cats curling up asleep" loading="lazy"><figcaption>07 · dawn. each cat that sleeps is a track fading out.</figcaption></figure>
+    <figure><img src="assets/screenshots/08-good-morning.png" alt="morning, every cat asleep" loading="lazy"><figcaption>08 · good morning. 9/9.</figcaption></figure>
+    <figure><img src="assets/screenshots/jingle-01-the-band.png" alt="the jingle bells set: a lit christmas tree across the harbour, garlands and baubles hanging from the curtain rod, every cat awake" loading="lazy"><figcaption>09 · jingle bells. the star only shines while the glockenspiel rings.</figcaption></figure>
+    <figure><img src="assets/screenshots/jingle-03-dawn.png" alt="the jingle bells set at sunrise, pastel sky, cats curling up asleep under the garlands" loading="lazy"><figcaption>10 · christmas morning. one cat falls asleep per bar.</figcaption></figure>
+  </div>
+</section>
+
+<section id="how-to-run" class="sec">
+  <h2><span class="n">05</span> how to run</h2>
+  <div class="body">
+    <ol class="steps">
+      <li>install chuck <strong>1.5.5 or newer</strong> from <a href="https://chuck.stanford.edu/release/">chuck.stanford.edu/release</a>. chugl ships with it.</li>
+      <li>download <a href="nine-lives-code.zip">nine-lives-code.zip</a> and unzip it.</li>
+      <li>in a terminal:
+<pre><code>cd nine-lives
+chuck main.ck</code></pre>
+      or let it play itself (a scripted ~2 min performance): <code>chuck main.ck:auto</code> — or the second set: <code>chuck main.ck:auto:kowloon</code></li>
+      <li>turn your sound up. press <kbd>f</kbd> for fullscreen and <kbd>h</kbd> for the help overlay.</li>
+    </ol>
+    <p class="note">tested on macos with chuck 1.5.5.6 (chai), coreaudio. no samples, no extra chugins to install — every sound is synthesized.</p>
+  </div>
+</section>
+
+<section id="how-to-play" class="sec">
+  <h2><span class="n">06</span> how to play</h2>
+  <div class="body">
+    <p class="big-link"><a href="manual.html">the full user manual</a> — install, every control, the nine lives, the file format, a 2-minute performance, troubleshooting. printable.</p>
+    <p>everything here is also on the in-app help overlay (<kbd>h</kbd>). in a hurry? press <kbd>tab</kbd> — it wakes every cat and unlocks all nine lives so you can see the whole thing.</p>
+    <table class="keys">
+      <caption>the basics</caption>
+      <tbody>
+        <tr><th scope="row"><kbd>space</kbd></th><td>play / pause</td></tr>
+        <tr><th scope="row">click a paw print</th><td>toggle that step for the cat whose lane it’s in (the little eyes on the left say whose)</td></tr>
+        <tr><th scope="row">drag across paws</th><td>paint steps on / off</td></tr>
+        <tr><th scope="row">click an awake cat</th><td>hear its voice once</td></tr>
+        <tr><th scope="row">scroll on a lit paw</th><td>change its value. one rule: <em>higher paw = more</em> — louder for drums (4 = open hat), a higher scale degree for bass / mew / the old cat’s piano, a different voicing for the white cat (stab · held · octave stab · swell), a different arp shape for the 8-bit cat</td></tr>
+        <tr><th scope="row">right-click a paw</th><td>clear the step</td></tr>
+        <tr><th scope="row">scroll on the moon, or <kbd>↑</kbd> <kbd>↓</kbd></th><td>tempo (default 150 bpm, half-time feel)</td></tr>
+        <tr><th scope="row"><kbd>s</kbd> / <kbd>o</kbd></th><td>save / load the pattern to <code>nine-lives.txt</code></td></tr>
+        <tr><th scope="row"><kbd>r</kbd></th><td>record the master out to <code>nine-lives-take-N.wav</code> (press again to stop)</td></tr>
+        <tr><th scope="row"><kbd>f</kbd> · <kbd>h</kbd> · <kbd>tab</kbd></th><td>fullscreen · help · wake everything</td></tr>
+        <tr><th scope="row"><kbd>p</kbd> · <kbd>d</kbd> · <kbd>n</kbd></th><td>screenshot · skip to dawn · a new night (keeps your patterns)</td></tr>
+      </tbody>
+    </table>
+
+    <table class="keys lives">
+      <caption>the nine lives (spoilers — they’re meant to be found, but you don’t have to)</caption>
+      <thead><tr><th scope="col">life</th><th scope="col">how</th><th scope="col">what it does to the music</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 · doors open</th><td>start</td><td>one cat (kick), one row</td></tr>
+        <tr><th scope="row">2 · someone’s awake</th><td>click a pair of closed eyes in the dark</td><td>wakes the hat kitten, the tuxedo (clap), the black cat (bass), the white cat (chords), the 8-bit cat (arp). each brings a starter groove you can edit</td></tr>
+        <tr><th scope="row">3 · laser pointer</th><td>hold <kbd>l</kbd>, move the mouse</td><td>every head tracks the dot; x = master filter cutoff. let go: they pounce and the filter snaps open</td></tr>
+        <tr><th scope="row">4 · making biscuits</th><td>press and hold on a cat’s body</td><td>the longer you hold, the deeper the sidechain pump; the whole mix breathes</td></tr>
+        <tr><th scope="row">5 · zoomies</th><td>double-click empty sky</td><td>half-time ↔ double-time</td></tr>
+        <tr><th scope="row">6 · mew choir</th><td>type <kbd>m</kbd><kbd>e</kbd><kbd>o</kbd><kbd>w</kbd></td><td>the siamese arrives; its row is a formant “meow” lead</td></tr>
+        <tr><th scope="row">7 · catnip</th><td>click the plant on the ledge</td><td>one phrase of bitcrush + pitch wobble + a saturated palette</td></tr>
+        <tr><th scope="row">8 · the drop</th><td>wake six cats; the moon then fills bar by bar (faster while the laser is on)</td><td>when it’s full: one bar of only eyes, then 16 bars of open supersaws and a wobbling bass</td></tr>
+        <tr><th scope="row">9 · dawn</th><td>after the drop, or <kbd>d</kbd></td><td>the chords turn wistful (a borrowed iv), the old cat plays rhodes over a purr; the others fall asleep one per bar, drums last</td></tr>
+      </tbody>
+    </table>
+
+    <h3>the file format</h3>
+    <p><code>nine-lives.txt</code> is plain text you can edit by hand: one line per cat, 16 integers per line. <code>0</code> is a rest; anything above zero is the step’s value (velocity 1–4 for drums, scale degree 1–8 above the current chord for bass / mew / old, voicing 1–4 for chords, arp shape 1–4 for chip). <code>prog</code> picks the progression (0 = bb–c–am–dm, 1 = dm–bb–f–c). the last line says who’s awake. this is what <kbd>s</kbd> writes:</p>
+<pre><code># nine lives v1 — one row per cat, 16 steps, 0 = rest
+bpm 150
+prog 0
+kick 4 0 0 0 0 0 0 0 0 0 3 0 0 0 0 0
+hat 1 0 3 0 1 0 3 1 1 0 3 0 1 0 4 0
+clap 0 0 0 0 0 0 0 0 4 0 0 0 0 0 0 0
+bass 1 0 0 0 0 0 1 0 0 0 8 0 0 0 5 0
+chords 2 0 0 1 0 0 1 0 0 0 1 0 3 0 0 0
+mew 5 0 0 3 0 0 5 0 8 0 7 0 5 0 3 0
+chip 0 0 1 0 0 0 3 0 0 0 1 0 0 0 4 0
+old 1 0 0 5 0 0 3 0 8 0 0 5 0 0 3 0
+awake 1 1 1 1 1 0 1 0</code></pre>
+  </div>
+</section>
+
+<section id="download" class="sec">
+  <h2><span class="n">07</span> download / code</h2>
+  <div class="body">
+    <p class="big-link"><a href="nine-lives-code.zip">nine-lives-code.zip</a> — all the code and assets, nothing else.</p>
+    <p>or read it here: <a href="code/main.ck">main.ck</a> (entry point) · <a href="code/">the whole code folder</a>. every file opens with a header: what it is, who wrote it, how to run it.</p>
+    <ul class="files">
+      <li><code>main.ck</code> — entry. imports the rest, runs the frame loop and input.</li>
+      <li><code>clock.ck</code> — the only source of musical time.</li>
+      <li><code>sequencer.ck</code> — tracks, patterns, save / load.</li>
+      <li><code>instruments.ck</code> — the harmony (f major, bb–c–am–dm) and every voice: kick, hat, clap, bass, supersaw, mew, chip, rhodes, purr.</li>
+      <li><code>util.ck</code> — colors, mesh makers, springs.</li>
+      <li><code>sets/</code> — two saved nights: <code>nine-lives.txt</code>, <code>kowloon.txt</code>.</li>
+      <li><code>README.md</code> · <code>manual.html</code> — how to run, and the user manual.</li>
+      <li><code>mixer.ck</code> — sidechain pump, laser filter, catnip crusher, reverb, recorder.</li>
+      <li><code>cat.ck</code> · <code>floor.ck</code> · <code>world.ck</code> — everything you see.</li>
+      <li><code>lives.ck</code> — the nine lives state machine.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="research" class="sec">
+  <h2><span class="n">08</span> milestone a — research</h2>
+  <div class="body">
+    <p>i went looking for the moment a sequence stops being a list of numbers and becomes a thing you can see. here’s what i read and played, and what i took from each.</p>
+    <dl class="refs">
+      <dt><a href="https://en.wikipedia.org/wiki/RCA_Mark_II_Sound_Synthesizer">rca mark ii sound synthesizer</a> <span>(1957, columbia-princeton)</span></dt>
+      <dd>programmed with punched paper rolls. the earliest sequence i found was a physical object you could hold up to the light. that stuck with me — a sequence is a strip of holes, and the holes are where the sound is.</dd>
+
+      <dt><a href="https://en.wikipedia.org/wiki/Roland_TR-808">roland tr-808</a> <span>(1980) · <a href="https://www.vintagesynth.com/roland/tr-808">vintage synth explorer</a></span></dt>
+      <dd>sixteen buttons in a row and a light that walks across them. the step-as-light idea is the whole basis of nine lives: replace the leds with eyes.</dd>
+
+      <dt><a href="https://en.wikipedia.org/wiki/Music_Mouse">music mouse</a> <span>— <a href="https://en.wikipedia.org/wiki/Laurie_Spiegel">laurie spiegel</a>, 1986</span></dt>
+      <dd>an “intelligent instrument”: you move the mouse, the software keeps you inside a harmony. it made me stop requiring the player to know theory — the bass and chord cats store <em>scale degrees and chord numbers</em>, never raw notes, so nothing you scroll to is wrong.</dd>
+
+      <dt><a href="https://en.wikipedia.org/wiki/Tenori-on">yamaha tenori-on</a> <span>— <a href="https://en.wikipedia.org/wiki/Toshio_Iwai">toshio iwai</a></span></dt>
+      <dd>a 16×16 grid of lit buttons where light and sound are the same event. it’s the cleanest argument i know for “if it glows, it’s sounding”.</dd>
+
+      <dt><a href="https://en.wikipedia.org/wiki/Electroplankton">electroplankton</a> <span>(nintendo ds, 2005, iwai)</span></dt>
+      <dd>sequencers disguised as little creatures. the instrument has a personality and you play <em>with</em> it, not on it. this is where the cats came from.</dd>
+
+      <dt><a href="https://www.incredibox.com/">incredibox</a></dt>
+      <dd>each character is a track; you add layers by giving them costumes. closest ancestor to “one cat = one track”. what i wanted to add: the characters should <em>react</em> to every hit, not just loop.</dd>
+
+      <dt><a href="https://monome.org/docs/grid/">monome grid</a></dt>
+      <dd>a grid with no labels; meaning comes entirely from the software. good permission to keep the ui empty and let the cats carry the meaning.</dd>
+
+      <dt><a href="https://www.ableton.com/en/manual/session-view/">ableton live — session view</a></dt>
+      <dd>loops arranged in a grid and launched by scenes: a non-linear arrangement. nine lives does the same thing with a story — unlocking a life is launching a scene.</dd>
+
+      <dt><a href="https://100r.co/site/orca.html">orca</a> <span>— hundred rabbits</span></dt>
+      <dd>a sequencer where every letter on a 2d grid is an operator. totally opposite of my direction (all text, zero characters) — useful as the far end of the design space.</dd>
+
+      <dt><a href="https://patatap.com/">patatap</a> <span>— jono brandel with lullatone</span></dt>
+      <dd>every key is a sound and an animation at the same instant. the benchmark for “feedback in under a frame”.</dd>
+
+      <dt><a href="https://musiclab.chromeexperiments.com/Song-Maker/">chrome music lab — song maker</a></dt>
+      <dd>a grid anyone can use in five seconds. my 10-second test: can a stranger make a beat before they understand anything else?</dd>
+
+      <dt><a href="https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf">“the euclidean algorithm generates traditional musical rhythms”</a> <span>— godfried toussaint, bridges 2005 (pdf)</span></dt>
+      <dd>spreading k hits over n steps as evenly as possible recovers a lot of world rhythms. didn’t make it in, but it changed how i think about the hat row: density is a better knob than individual clicks.</dd>
+
+      <dt><a href="https://ccrma.stanford.edu/~ge/publish/files/2015-cmj-chuck.pdf">“chuck: a strongly timed computer music language”</a> <span>— ge wang, perry r. cook, spencer salazar, computer music journal, 2015 (pdf)</span></dt>
+      <dd>the reason the clock is its own shred advancing <code>now</code> by exact sixteenths, and the graphics never schedule a note. frame time is for looking; audio time is for playing.</dd>
+
+      <dt><a href="https://chuck.stanford.edu/chugl/examples/">chugl examples</a> <span>— esp. <a href="https://chuck.stanford.edu/chugl/examples/sequencers/drum-machine.ck">drum-machine.ck</a>, <a href="https://chuck.stanford.edu/chugl/examples/sequencers/music-for-airports.ck">music-for-airports.ck</a></span></dt>
+      <dd>read for idioms (window resize, bloom, picking). per the assignment i started from a blank file.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="sketches" class="sec">
+  <h2><span class="n">09</span> milestone a — three sketches</h2>
+  <div class="body">
+    <p>three designs, as different from each other as i could make them. scans of the paper pages below.</p>
+    <!-- TODO(evelyn): scan your three paper sketches and save them as
+         assets/sketches/a.jpg, b.jpg, c.jpg (compress to ~300 KB each).
+         please don't replace them with generated "hand-drawn" images. -->
+    <div class="sketches">
+      <figure class="sketch">
+        <img src="assets/sketches/a.jpg" alt="sketch a: eyes in the dark — a grid of cat-eye pairs" loading="lazy">
+        <figcaption>
+          <h3>a · eyes in the dark <span class="chosen">← the one i built</span></h3>
+          <dl class="answers">
+            <dt>shape</dt><dd>linear 2d grid. rows are cats, columns are 16 steps. every cell is a pair of eyes; the playhead is a sweeping flashlight.</dd>
+            <dt>what’s sequenced</dt><dd>on/off + velocity for drums, scale degree for bass and lead, chord index for chords.</dd>
+            <dt>tracks</dt><dd>8 cats: kick, hat, clap, bass, chords, mew, chip, and an old cat who plays rhodes over a purr at dawn.</dd>
+            <dt>input</dt><dd>click / scroll on cells, in real time while it loops.</dd>
+            <dt>sound</dt><dd>all synthesis.</dd>
+            <dt>save / load</dt><dd>plain text, one line per cat.</dd>
+            <dt>tempo</dt><dd>the moon. scroll it.</dd>
+          </dl>
+        </figcaption>
+      </figure>
+      <figure class="sketch">
+        <img src="assets/sketches/b.jpg" alt="sketch b: rooftop turntable — cats in rings around a spinning record" loading="lazy">
+        <figcaption>
+          <h3>b · rooftop turntable</h3>
+          <dl class="answers">
+            <dt>shape</dt><dd>circular. cats sit in concentric rings around a spinning record / disco ball. radius = track, angle = step.</dd>
+            <dt>what’s sequenced</dt><dd>hits and pitch; ring brightness = dynamics.</dd>
+            <dt>tracks</dt><dd>one ring per cat, rings added as cats arrive.</dd>
+            <dt>input</dt><dd>drop a cat onto a ring position.</dd>
+            <dt>tempo</dt><dd>rotation speed; you scratch the record to drag time.</dd>
+          </dl>
+        </figcaption>
+      </figure>
+      <figure class="sketch">
+        <img src="assets/sketches/c.jpg" alt="sketch c: cat tower — a scratching post with perches at different heights" loading="lazy">
+        <figcaption>
+          <h3>c · cat tower</h3>
+          <dl class="answers">
+            <dt>shape</dt><dd>vertical. a scratching post with perches; height = pitch.</dd>
+            <dt>what’s sequenced</dt><dd>a melody line: one cat jumping between perches <em>is</em> the melody. drums are paws batting hanging toys.</dd>
+            <dt>input</dt><dd>place perches; the cat’s jump arc is the note length.</dd>
+            <dt>tempo</dt><dd>gravity. heavier cats, slower songs.</dd>
+          </dl>
+        </figcaption>
+      </figure>
+    </div>
+    <p>why a: it’s the most legible in 10 seconds, and it leaves room for the narrative. b’s world (the rooftop) survived as the setting.</p>
+  </div>
+</section>
+
+<section id="milestone-b" class="sec">
+  <h2><span class="n">10</span> milestone b — something working</h2>
+  <div class="body">
+    <p>the core mechanic, before any of the lives: one clock shred, one row of 16 paw prints per cat, and eyes whose glow is read straight from the instrument’s envelope. if the eyes looked right with only the kick cat, everything else was layering.</p>
+    <!-- TODO(evelyn): link or embed the milestone b 1-minute video here. -->
+    <p class="cap">milestone b video: <span class="todo-inline">link coming</span></p>
+  </div>
+</section>
+
+<section id="ideas" class="sec">
+  <h2><span class="n">11</span> ideas + inspirations</h2>
+  <div class="body">
+    <p><strong>the eyes are the step lights.</strong> a cat in the dark is mostly eyes, and a step sequencer is mostly lights, so i let them be the same thing. bloom is applied only to eyes, so the only things glowing are things making sound.</p>
+    <p><strong>a set, not a loop.</strong> step sequencers loop forever; parties don’t. the nine lives are both mechanics and song sections, so playing through them <em>is</em> a mini-performance with a beginning, a drop and an end.</p>
+    <p><strong>the sound.</strong> future bass: detuned supersaw chords, sidechain pump on every kick, pitched vocal chops (here, synthesized meows), a chiptune arp. the drop is the oldest trick there is — one bar of nothing. i was listening to porter robinson and łaszewo a lot; nothing is sampled or copied from them, it’s an original track in that spirit.</p>
+    <p><strong>the place.</strong> a hong kong skyline — the peak behind, ifc, bank of china, central plaza, icc across the harbour, and the observation wheel, which turns with the tempo. two layers of parallax. sodium-lamp amber for the eyes, night indigo for everything else, and one hot pink reserved for the drop.</p>
+  </div>
+</section>
+
+<section id="system-design" class="sec">
+  <h2><span class="n">12</span> system design</h2>
+  <div class="body">
+    <p>two engines, two clocks. the audio side lives in chuck time and is sample-accurate; the graphics side runs once per frame. they never call each other — audio broadcasts <code>Event</code>s and exposes read-only state (a track’s last hit, an envelope’s current value, the current step), and the frame loop reads it. that’s why a cat’s eye fades exactly as its note does: the glow <em>is</em> the envelope.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 960 600" role="img" aria-labelledby="dg-t dg-d">
+        <title id="dg-t">class diagram of nine lives</title>
+        <desc id="dg-d">Left lane, audio time: Clock broadcasts tick to Sequencer, which owns eight Tracks; each Track has an Instrument (a Chugraph with subclasses Kick, Hat, Clap, Bass, SuperSaw, Mew, Chip, Rhodes; plus a Purr drone) feeding the Mixer, which feeds the dac. Right lane, frame time: main.ck runs the frame loop and Input; Cat, Floor and StepCell, World and LifeManager are graphics. Cats read Track state; Floor writes Track rows; LifeManager drives Mixer and World.</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
+          <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L12 6 L0 12 z" class="dg-hollow"/></marker>
+          <marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 z" class="dg-head"/></marker>
+        </defs>
+
+        <text x="24" y="30" class="dg-lane">audio time · sample-accurate shreds</text>
+        <text x="936" y="30" class="dg-lane" text-anchor="end">frame time · GG.nextFrame()</text>
+        <line x1="480" y1="16" x2="480" y2="584" class="dg-divider"/>
+        <text x="480" y="596" class="dg-small" text-anchor="middle">events + read-only state only</text>
+
+        <!-- Clock -->
+        <g class="dg-box" transform="translate(40 52)">
+          <rect width="190" height="100"/>
+          <text x="12" y="22" class="dg-name">Clock</text><line x1="0" y1="32" x2="190" y2="32"/>
+          <text x="12" y="52">bpm, step (0–15), bar</text>
+          <text x="12" y="70">halfTime</text>
+          <text x="12" y="88">tick : Event</text>
+        </g>
+        <!-- Sequencer -->
+        <g class="dg-box" transform="translate(40 200)">
+          <rect width="190" height="100"/>
+          <text x="12" y="22" class="dg-name">Sequencer</text><line x1="0" y1="32" x2="190" y2="32"/>
+          <text x="12" y="52">tracks : Track[8]</text>
+          <text x="12" y="70">play(step)</text>
+          <text x="12" y="88">save() / load()</text>
+        </g>
+        <!-- Track -->
+        <g class="dg-box" transform="translate(270 200)">
+          <rect width="180" height="118"/>
+          <text x="12" y="22" class="dg-name">Track</text><line x1="0" y1="32" x2="180" y2="32"/>
+          <text x="12" y="52">name, row : int[16]</text>
+          <text x="12" y="70">awake</text>
+          <text x="12" y="88">inst : Instrument</text>
+          <text x="12" y="106">lastHit, env</text>
+        </g>
+        <!-- Instrument -->
+        <g class="dg-box" transform="translate(270 362)">
+          <rect width="180" height="78"/>
+          <text x="12" y="22" class="dg-name">Instrument</text>
+          <line x1="0" y1="32" x2="180" y2="32"/>
+          <text x="12" y="50" class="dg-small">extends Chugraph</text>
+          <text x="12" y="68">play(value, vel)</text>
+        </g>
+        <!-- subclasses -->
+        <g class="dg-box dg-soft" transform="translate(270 470)">
+          <rect width="180" height="96"/>
+          <text x="12" y="24">Kick · Hat · Clap</text>
+          <text x="12" y="44">Bass · SuperSaw</text>
+          <text x="12" y="64">Mew · Chip · Rhodes · Purr</text>
+          <text x="12" y="86" class="dg-small">instruments.ck</text>
+        </g>
+        <!-- Mixer -->
+        <g class="dg-box" transform="translate(40 362)">
+          <rect width="190" height="140"/>
+          <text x="12" y="22" class="dg-name">Mixer</text><line x1="0" y1="32" x2="190" y2="32"/>
+          <text x="12" y="52">pump (sidechain)</text>
+          <text x="12" y="70">lpf (laser)</text>
+          <text x="12" y="88">Bitcrusher (catnip)</text>
+          <text x="12" y="106">NRev</text>
+          <text x="12" y="124">WvOut (record)</text>
+        </g>
+        <g class="dg-box dg-soft" transform="translate(95 536)">
+          <rect width="80" height="34"/>
+          <text x="40" y="22" text-anchor="middle">dac</text>
+        </g>
+
+        <!-- main.ck -->
+        <g class="dg-box" transform="translate(520 52)">
+          <rect width="190" height="100"/>
+          <text x="12" y="22" class="dg-name">main.ck</text><line x1="0" y1="32" x2="190" y2="32"/>
+          <text x="12" y="52">@import everything</text>
+          <text x="12" y="70">frame loop</text>
+          <text x="12" y="88">Input → commands</text>
+        </g>
+        <!-- LifeManager -->
+        <g class="dg-box" transform="translate(746 52)">
+          <rect width="190" height="100"/>
+          <text x="12" y="22" class="dg-name">LifeManager</text><line x1="0" y1="32" x2="190" y2="32"/>
+          <text x="12" y="52">life : 1–9</text>
+          <text x="12" y="70">scents (hints)</text>
+          <text x="12" y="88">“n/9” counter</text>
+        </g>
+        <!-- Cat -->
+        <g class="dg-box" transform="translate(520 220)">
+          <rect width="190" height="118"/>
+          <text x="12" y="22" class="dg-name">Cat</text>
+          <text x="178" y="22" class="dg-small" text-anchor="end">extends GGen</text>
+          <line x1="0" y1="32" x2="190" y2="32"/>
+          <text x="12" y="52">body, ears, tail, eyes</text>
+          <text x="12" y="70">update(dt)</text>
+          <text x="12" y="88">onHit(vel)</text>
+          <text x="12" y="106">sleep() / wake()</text>
+        </g>
+        <!-- Floor -->
+        <g class="dg-box" transform="translate(746 220)">
+          <rect width="190" height="100"/>
+          <text x="12" y="22" class="dg-name">Floor / StepCell</text><line x1="0" y1="32" x2="190" y2="32"/>
+          <text x="12" y="52">16 paw cells per cat</text>
+          <text x="12" y="70">pick(screen → world)</text>
+          <text x="12" y="88">floor.ck</text>
+        </g>
+        <!-- World -->
+        <g class="dg-box" transform="translate(620 400)">
+          <rect width="210" height="118"/>
+          <text x="12" y="22" class="dg-name">World</text><line x1="0" y1="32" x2="210" y2="32"/>
+          <text x="12" y="52">sky gradient, skyline</text>
+          <text x="12" y="70">moon (charge, bpm)</text>
+          <text x="12" y="88">catnip plant</text>
+          <text x="12" y="106">dawn</text>
+        </g>
+
+        <!-- arrows: audio lane -->
+        <path d="M135 152 V198" class="dg-line" marker-end="url(#arr)"/>
+        <text x="143" y="180" class="dg-small">tick</text>
+        <path d="M230 250 H268" class="dg-line" marker-start="url(#dia)" marker-end="url(#arr)"/>
+        <text x="236" y="242" class="dg-small">1..8</text>
+        <path d="M360 318 V360" class="dg-line" marker-end="url(#arr)"/>
+        <path d="M360 470 V442" class="dg-line" marker-end="url(#tri)"/>
+        <path d="M270 394 H232" class="dg-line" marker-end="url(#arr)"/>
+        <path d="M135 502 V534" class="dg-line" marker-end="url(#arr)"/>
+
+        <!-- arrows: across the divider -->
+        <path d="M450 275 H518" class="dg-line dg-read" marker-end="url(#arr)"/>
+        <text x="456" y="266" class="dg-small">reads</text>
+        <path d="M841 320 V352 H420 V320" class="dg-line" marker-end="url(#arr)"/>
+        <text x="600" y="368" class="dg-small">toggle / set row</text>
+        <path d="M518 80 H232" class="dg-line" marker-end="url(#arr)"/>
+        <text x="300" y="72" class="dg-small">play / pause, bpm</text>
+        <path d="M936 130 H954 V580 H250 V480 H232" class="dg-line" marker-end="url(#arr)"/>
+        <text x="600" y="574" class="dg-small">laser cutoff · biscuits depth · catnip · drop</text>
+        <path d="M954 459 H832" class="dg-line" marker-end="url(#arr)"/>
+        <path d="M710 102 H744" class="dg-line" marker-end="url(#arr)"/>
+      </svg>
+      <figcaption>solid arrows: calls / ownership. dashed: one side reads the other’s state without calling it. hollow triangle: inheritance.</figcaption>
+    </figure>
+    <ul class="plain">
+      <li><strong>Clock</strong> is the only thing that advances musical time. it waits exactly one sixteenth (half-time / double-time come from <code>halfTime</code>) and broadcasts <code>tick</code>.</li>
+      <li><strong>Sequencer</strong> wakes on each tick, reads <code>row[step]</code> of every awake <strong>Track</strong>, and sporks that track’s <strong>Instrument</strong>. it also reads and writes <code>nine-lives.txt</code>.</li>
+      <li><strong>Mixer</strong> is where the lives touch the sound: the kick ducks the <code>pump</code> gain (sidechain), the laser moves the master lpf, catnip routes through the bitcrusher.</li>
+      <li><strong>Cat</strong>, <strong>Floor / StepCell</strong>, <strong>World</strong> update once per frame and only <em>read</em> audio state. <strong>LifeManager</strong> watches input and the song’s progress and decides what unlocks.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="log" class="sec">
+  <h2><span class="n">13</span> process log</h2>
+  <div class="body">
+    <!-- TODO(evelyn): add your milestone a and milestone b entries above today's, with real dates
+         and real failures ("10/26: the kick clicked because…"). I only logged what happened in this build. -->
+    <ol class="log">
+      <li><time datetime="2026-12-01">12/01</time> re-read the spec against the course page. the hw3 wiki still lists the 2025 dates; the course page wins.</li>
+      <li><time datetime="2026-12-01">12/01</time> decided audio and graphics never call each other. eyes read the envelope value every frame, so i never have to fake a glow curve.</li>
+      <li><time datetime="2026-12-01">12/01</time> wrote this page. the page’s own toy has nine lives too, because of course it does.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="reflection" class="sec">
+  <h2><span class="n">14</span> how i felt as a designer</h2>
+  <div class="body">
+    <!-- TODO(evelyn): DRAFT ONLY. this section must be in your own words — rewrite it, or delete
+         everything below and start over. it's here so the layout is right. -->
+    <p>the hardest part wasn’t the synthesis, it was restraint. every cat wanted a hat, a scarf, a little animation. the rule “only things that make sound may glow” cut most of it, and the screen got better every time it got emptier.</p>
+    <p>the most fun: the first time the kick cat’s eyes pulsed with the sidechain and the whole mix seemed to breathe with it. it stopped feeling like a grid and started feeling like the cat was listening.</p>
+    <p>what i’d do next: let you sequence <em>which life happens when</em> — a sequencer of sequencer states.</p>
+  </div>
+</section>
+
+<section id="acknowledgements" class="sec">
+  <h2><span class="n">15</span> acknowledgements</h2>
+  <div class="body">
+    <ul class="plain">
+      <li><a href="https://chuck.stanford.edu/">chuck</a> — ge wang, perry cook, spencer salazar and the chuck team. <a href="https://chuck.stanford.edu/chugl/">chugl</a> — the chuck team at ccrma. both used as-is; no other libraries.</li>
+      <li>music 256a, ccrma, stanford — ge wang and the teaching staff, for the assignment and the examples.<!-- TODO(evelyn): name the TAs / classmates who helped, if any. --></li>
+      <li><strong>sounds:</strong> no samples. every sound in the program (and on this page) is synthesized.</li>
+      <li><strong>fonts:</strong> <a href="https://fonts.google.com/specimen/Silkscreen">silkscreen</a> by jason kottke and <a href="https://fonts.google.com/specimen/Newsreader">newsreader</a> by production type, both under the sil open font license, via google fonts.</li>
+      <li>musical spirit: porter robinson, łaszewo. nothing sampled or transcribed.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- the ninth life: hidden until the page's own nine lives are all found. additive only — everything
+     a grader needs is above. -->
+<section id="after-hours" class="sec after-hours" hidden>
+  <h2><span class="n">9/9</span> after hours</h2>
+  <div class="body">
+    <p>you found all nine on the page. the cats respect you now. here’s the order i’d play the program’s lives in for a set:</p>
+    <ol class="setlist">
+      <li>doors open — kick on 1 and the “and” of 3. nothing else for a while. let it be lonely.</li>
+      <li>wake the hat first, then bass. leave the chords asleep. the white cat is the drop.</li>
+      <li>type <kbd>meow</kbd> before you think you should.</li>
+      <li>hold <kbd>l</kbd> and drag the laser slowly left to right across 8 bars. let go on the downbeat.</li>
+      <li>the moon fills. one bar of only eyes. then everything.</li>
+      <li>catnip in the second half of the drop, not the first.</li>
+      <li>let dawn happen by itself. don’t touch anything. count the cats falling asleep.</li>
+    </ol>
+    <!-- TODO(evelyn): optional — outtakes, the dawn mix, a sketchbook spread. -->
+  </div>
+</section>
+
+<footer class="colophon">
+  <p>nine lives · evelyn song · music 256a, ccrma, stanford, fall 2026.</p>
+  <p>set in silkscreen and newsreader. hand-written html, css and a little js; no frameworks. made at ccrma.</p>
+  <p class="paw"><a href="#play">back to the window</a></p>
+  <p class="morning" id="morning" hidden>every lane is open. good morning.</p>
+</footer>
+</main>
+
+<script src="site.js"></script>
+<script src="lanes.js"></script>
+</body>
+</html>

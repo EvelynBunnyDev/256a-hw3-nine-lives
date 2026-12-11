@@ -1,0 +1,410 @@
+/* nine lives — hw3 page styles
+   two type decisions: silkscreen (pixel) for labels and the toy, newsreader (serif) for reading.
+   one accent (--drop) used only for the drop. */
+
+:root {
+  --night: #0b0d1a;
+  --night-2: #12152a;
+  --line: #262a45;
+  --text: #e8e2d2;
+  --dim: #8b8aa3;
+  --amber: #ffb547;       /* sodium lamp: eyes, links, things that are sounding */
+  --amber-dim: #8a6430;
+  --drop: #ff4f9a;        /* reserved for the drop */
+  --roof: #070811;
+  --sky-far: #10132a;
+  --pixel: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+/* dawn: the page during local daytime, or after you click the moon */
+:root[data-time="dawn"] {
+  --night: #efe6d8;
+  --night-2: #e6dccb;
+  --line: #cfc3ae;
+  --text: #1e1b2c;
+  --dim: #6d6577;
+  --amber: #b45f0c;
+  --amber-dim: #c79a62;
+  --roof: #3a3550;
+  --sky-far: #d9c7bb;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font: 400 18px/1.6 var(--serif);
+  transition: background-color .8s ease, color .8s ease;
+}
+
+a { color: var(--amber); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+.skip { position: absolute; left: -999px; top: 8px; font-family: var(--pixel); font-size: 12px; }
+.skip:focus { left: 12px; z-index: 10; background: var(--night); padding: 4px 8px; }
+
+/* keys read like the app's help overlay: pixel text in lamp amber, no keycaps */
+kbd { font: 12px/1 var(--pixel); color: var(--amber); white-space: nowrap; letter-spacing: .04em; }
+kbd + kbd { margin-left: .35em; }
+code, pre { font-family: var(--mono); font-size: 14px; }
+code { color: #d9cfe8; }
+/* code reads like paw prints walking down the page: no box, a dotted margin */
+pre {
+  margin: 1.1em 0; padding: .2em 0 .2em 22px; overflow-x: auto; line-height: 1.55; color: #cbc3dc;
+  background: radial-gradient(circle, var(--amber-dim) 1.2px, transparent 1.6px) 4px 6px / 8px 14px repeat-y;
+}
+
+/* ---------------- play layer ---------------- */
+#play {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 420px;
+  max-height: 1100px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, var(--sky-far), var(--night) 70%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+#roof { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* hong kong through the window: buildings are lighter than the night, every light is dim */
+#play { background: #070818; }
+#skyline .peak { fill: #0e1026; }
+#skyline .far path, #skyline .far rect:not(.win):not(.led) { fill: #1a1e3c; }
+#skyline .near path { fill: #10132a; }
+#skyline .win { fill: #c98a3a; opacity: .32; }
+#skyline .win.cool { fill: #7f97c8; opacity: .26; }
+#skyline .led { fill: #37e0ff; opacity: .08; animation: led 3.2s ease-in-out infinite; }
+@keyframes led { 50% { opacity: .2; } }
+#skyline .boc { fill: none; stroke: #c8d4ff; stroke-width: 1; opacity: .13; }
+#skyline .neon { opacity: .3; transition: opacity .05s linear; }
+#skyline .neon.off { opacity: .04; }
+#skyline .wheel-rim, #skyline .wheel-leg { fill: none; stroke: #262b52; stroke-width: 1.4; }
+#skyline .cabin { fill: #c98a3a; opacity: .4; }
+#skyline .sill { fill: #140e0c; }
+#skyline .sill-lip { fill: #3a2a24; }
+:root[data-time="dawn"] #skyline .win, :root[data-time="dawn"] #skyline .neon, :root[data-time="dawn"] #skyline .led { opacity: 0; }
+
+/* the room: curtains tied back at the edges, a rod across the top */
+.curtain { position: absolute; top: 0; bottom: 0; width: clamp(70px, 13vw, 190px); height: 100%; z-index: 1; pointer-events: none; }
+.curtain.left { left: 0; }
+.curtain.right { right: 0; transform: scaleX(-1); }
+.curtain .f0 { fill: #2b1422; }
+.curtain .f1 { fill: #3c1d2f; }
+.curtain .edge { fill: #5a3550; }
+.curtain .tie { fill: #6b4a2a; }
+.rod { position: absolute; left: 0; right: 0; top: 14px; height: 5px; background: #1c1418; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .curtain { animation: breeze 7s ease-in-out infinite alternate; transform-origin: 50% 0; }
+  .curtain.right { animation-name: breeze-r; }
+  @keyframes breeze { to { transform: skewX(.6deg); } }
+  @keyframes breeze-r { from { transform: scaleX(-1); } to { transform: scaleX(-1) skewX(.6deg); } }
+}
+
+/* cats: near-black, rim-lit by the moon, each with its own eye color */
+.cat { cursor: pointer; transition: opacity .9s ease; }
+/* asleep cats are on the sill from the start, dim and rim-lit, eyes shut (like the app) */
+.cat.hidden { opacity: .55; pointer-events: none; }
+.cat.hidden .sclera, .cat.hidden .pupil { opacity: .12; }
+.cat.hidden.siamese { opacity: 0; }
+.cat .sclera { fill: var(--eye, var(--amber)); }
+.cat .pupil { fill: var(--night); }
+:root[data-time="dawn"] .cat .pupil { fill: #1e1b2c; }
+.cat .lid { fill: var(--eye, var(--amber)); opacity: .5; }
+.cat .body { fill: #07070c; opacity: 1; transition: opacity 1.4s ease; }
+.cat .body ellipse, .cat .body circle, .cat .body path:not(.tail) { stroke: #343a66; stroke-width: 2.4; paint-order: stroke; }
+.cat .body .tail { stroke: #07070c !important; }
+.awake .cat .body { opacity: 1; }
+.cat .glow { fill: var(--eye, var(--amber)); opacity: 0; filter: blur(10px); }
+#play.drop .cat .sclera, #play.drop .cat .glow { fill: var(--drop); }
+
+#play.silence .body, #play.silence .tagline, #play.silence .quick,
+#play.silence .down, #play.silence #skyline .win, #play.silence #skyline .neon, #play.silence #skyline .led { opacity: 0 !important; transition: opacity .15s linear; }
+#laser { fill: #ff2a2a; opacity: 0; }
+#laser.on { opacity: 1; }
+
+.quick {
+  position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 18px; z-index: 3;
+  font: 11px/1 var(--pixel);
+}
+.quick a { color: var(--dim); text-decoration: none; }
+.quick a:hover, .quick a:focus-visible { color: var(--amber); }
+
+.moon, .mute {
+  position: absolute; top: 12px; z-index: 3;
+  background: none; border: 0; color: var(--dim); cursor: pointer;
+  font: 11px/1 var(--pixel); padding: 6px;
+}
+.moon { left: 12px; width: 52px; height: 52px; }
+.moon svg { width: 100%; height: 100%; overflow: visible; }
+.moon-disc { fill: var(--text); opacity: .85; transition: fill .8s ease; }
+:root[data-time="dawn"] .moon-disc { fill: var(--amber); }
+.moon-charge {
+  fill: none; stroke: var(--amber); stroke-width: 1.5;
+  stroke-dasharray: 0 9; transform: rotate(-90deg); transform-origin: 20px 20px;
+  transition: stroke-dasharray .6s ease;
+}
+.moon.full .moon-disc { fill: var(--amber); }
+.mute { right: 12px; top: 22px; }
+.mute:hover { color: var(--amber); }
+
+.tagline {
+  position: absolute; left: 16px; right: 16px; bottom: 11%;
+  margin: 0;
+  text-align: center;
+  font: italic 400 clamp(18px, 2.4vw, 24px)/1.3 var(--serif);
+  color: var(--text); opacity: .85;
+}
+.counter, .whisper, .toast, .down {
+  position: absolute; margin: 0; font: 11px/1.4 var(--pixel); color: var(--dim);
+}
+.counter { right: 16px; bottom: 16px; letter-spacing: .04em; transition: color .4s ease; }
+.counter.bump { color: var(--amber); }
+.whisper { left: 16px; bottom: 16px; max-width: 46ch; opacity: 0; transition: opacity 1.2s ease; }
+.whisper.on { opacity: .8; }
+.toast { left: 16px; right: 16px; text-align: center; bottom: calc(11% + 44px); color: var(--amber); opacity: 0; transition: opacity .4s ease; }
+.toast.on { opacity: 1; }
+.down { left: 50%; bottom: 16px; transform: translateX(-50%); text-decoration: none; color: var(--dim); white-space: nowrap; }
+.down .long { display: inline; }
+.down:hover { color: var(--amber); }
+
+/* ---------------- document layer: the floor under the sill ----------------
+   each section is a cat's lane. the header is a pair of closed eyes + a plain label.
+   click it: the eyes open (and glow for as long as the little note sounds), the lane fades in.
+   no boxes anywhere: things sit on the night, separated by space and rows of paw dots. */
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 72px 24px 48px;
+}
+.doc-head { margin-bottom: 40px; max-width: 65ch; }
+.eyebrow { font: 11px/1.4 var(--pixel); color: var(--dim); margin: 0 0 18px; }
+h1 { font: 400 clamp(44px, 7vw, 76px)/1 var(--pixel); margin: 0 0 14px; letter-spacing: -.01em; }
+.lede { font-size: 22px; margin: 0 0 22px; font-style: italic; }
+.lane-tools { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; font: 11px/1.6 var(--pixel); color: var(--dim); }
+.lane-tools button {
+  font: inherit; color: var(--amber); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+}
+.lane-tools button:hover { text-decoration-thickness: 2px; }
+.lane-count b { color: var(--text); font-weight: 400; }
+
+/* the lane */
+.sec {
+  --eye: #ffa53a;
+  position: relative;
+  padding: 0;
+  scroll-margin-top: 24px;
+}
+/* a row of paw dots between lanes instead of a rule */
+.sec::before {
+  content: ""; display: block; height: 10px; margin: 0 0 2px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--eye) 22%, transparent) 1.3px, transparent 1.8px) 0 50% / 18px 10px repeat-x;
+  opacity: .7;
+}
+.sec h2 { margin: 0; font: inherit; }
+.lane {
+  all: unset; box-sizing: border-box;
+  display: grid; grid-template-columns: 56px 44px minmax(0, 1fr) auto; align-items: center;
+  width: 100%; padding: 16px 0; cursor: pointer;
+  font: 13px/1.5 var(--pixel); color: var(--dim);
+  transition: color .25s ease;
+}
+.lane .n { color: color-mix(in srgb, var(--eye) 45%, var(--dim)); font-size: 11px; }
+.lane .label { letter-spacing: .03em; }
+.lane .hint { font-size: 10px; opacity: 0; transform: translateX(-6px); transition: opacity .25s ease, transform .25s ease; }
+.lane:hover, .lane:focus-visible { color: var(--text); }
+.lane:hover .hint, .lane:focus-visible .hint { opacity: .7; transform: none; }
+.lane:focus-visible { outline: none; }
+.lane:focus-visible .label { text-decoration: underline; text-underline-offset: 5px; }
+.sec.open .lane { color: var(--eye); }
+.sec.open .lane .hint { opacity: 0; }
+
+/* the eyes: almond lids that open; a slit pupil; glow only while the note sounds */
+.eyes { display: inline-flex; gap: 7px; }
+.eye {
+  position: relative; width: 13px; height: 9px; border-radius: 50% / 60%;
+  background: var(--eye);
+  transform: scaleY(.12); transform-origin: 50% 60%;
+  opacity: .45;
+  transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), opacity .25s ease, box-shadow .6s ease;
+}
+.eye::after {
+  content: ""; position: absolute; left: 50%; top: 8%; width: 3px; height: 84%;
+  margin-left: -1.5px; border-radius: 2px; background: var(--night);
+  transform: translateX(var(--look, 0px)); transition: transform .3s ease, width .3s ease;
+}
+.lane:hover .eye { transform: scaleY(.45); opacity: .8; }          /* a peek */
+.sec.open .eye { transform: scaleY(1); opacity: 1; }
+.sec.singing .eye { box-shadow: 0 0 10px 2px var(--eye), 0 0 26px 6px color-mix(in srgb, var(--eye) 35%, transparent); transition: box-shadow .05s linear, transform .18s cubic-bezier(.3, 1.6, .5, 1); }
+.sec.open .lane:hover .eye::after { width: 5px; }                  /* curious */
+.sec.blink .eye { transform: scaleY(.1) !important; transition-duration: .06s; }
+
+/* the lane's contents: fade + rise, height animates via grid rows */
+.reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.2, .8, .2, 1); }
+.reveal > .inner { overflow: hidden; min-height: 0; }
+.sec.open .reveal { grid-template-rows: 1fr; }
+.reveal .body {
+  padding: 4px 0 44px 100px;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .45s ease .08s, transform .55s cubic-bezier(.2, .8, .2, 1) .05s;
+}
+.sec.open .reveal .body { opacity: 1; transform: none; }
+/* no js / printing: every lane is simply open */
+.no-js .reveal, .no-js .reveal .body { grid-template-rows: 1fr; opacity: 1; transform: none; }
+.no-js .eye { transform: scaleY(1); opacity: 1; }
+
+.body { max-width: 65ch; }
+.body > p:first-child { margin-top: 0; }
+h3 { font: 400 13px/1.4 var(--pixel); color: var(--eye, var(--amber)); letter-spacing: .03em; margin: 34px 0 10px; }
+.cap, .note { color: var(--dim); font-size: 15px; }
+
+/* video: no frame. the empty state is a dark window with the sill under it */
+.video { position: relative; aspect-ratio: 16 / 9; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-empty {
+  position: absolute; inset: 0; margin: 0; display: grid; place-items: center;
+  font: 11px var(--pixel); color: var(--dim);
+}
+.video video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+
+/* screenshots: frameless; hovering one lights it like an eye */
+.reveal .body.shots { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 22px; }
+figure { margin: 0; }
+.shots img, .sketch img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; filter: brightness(.82) saturate(.9); transition: filter .35s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
+.shots figure:hover img { filter: none; transform: translateY(-2px); }
+.shots figure:hover figcaption { color: var(--eye); }
+.sketch img { aspect-ratio: 4 / 3; object-fit: contain; }
+.ph {
+  display: grid; place-items: center; text-align: center; padding: 16px; aspect-ratio: 16 / 10;
+  font: 10px/1.8 var(--pixel); color: var(--dim);
+  background: radial-gradient(circle, #2a2d4a 1.2px, transparent 1.7px) 0 0 / 14px 14px;
+}
+.ph-sketch { aspect-ratio: 4 / 3; }
+figcaption { font-size: 15px; color: var(--dim); margin-top: 9px; transition: color .3s ease; }
+
+/* tables: no grid lines. rows breathe; hovering one wakes its key */
+.keys { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 16px; }
+.keys caption { text-align: left; font: 11px/1.6 var(--pixel); color: var(--dim); padding-bottom: 10px; }
+.keys th, .keys td { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border: 0; }
+.keys th { font-weight: 400; white-space: nowrap; padding-right: 22px; color: var(--text); transition: color .2s ease; }
+.keys thead th { font: 10px var(--pixel); color: var(--dim); }
+.keys tbody tr { transition: background-color .2s ease; }
+.keys tbody tr:hover th { color: var(--eye); }
+.keys tbody tr:hover kbd { text-shadow: 0 0 8px var(--amber); }
+.lives tbody th { color: var(--amber); }
+
+.steps { padding-left: 1.2em; }
+.steps li { margin-bottom: 10px; }
+.steps li::marker, .files li::marker, .plain li::marker { color: var(--eye, var(--amber)); }
+.big-link { font-size: 22px; }
+.files, .plain { padding-left: 1.1em; }
+.files li, .plain li { margin-bottom: 6px; }
+
+/* references */
+.refs dt { margin-top: 20px; font-weight: 600; }
+.refs dt span { font-weight: 400; color: var(--dim); font-size: 15px; }
+.refs dd { margin: 4px 0 0; }
+
+/* sketches */
+.sketches { display: grid; gap: 40px; margin: 24px 0; }
+.sketch figcaption { color: var(--text); font-size: 16px; }
+.sketch h3 { margin-top: 14px; }
+.chosen { color: var(--amber); font-size: 11px; margin-left: 6px; }
+.answers { display: grid; grid-template-columns: 130px 1fr; gap: 4px 16px; margin: 8px 0 0; }
+.answers dt { color: var(--dim); font: 11px/2 var(--pixel); }
+.answers dd { margin: 0; }
+.todo-inline { font: 11px var(--pixel); }
+
+/* diagram: lines + labels on the night, no filled boxes */
+#system-design .body { max-width: none; }
+#system-design .body > p, #system-design .body > ul { max-width: 65ch; }
+.diagram { margin: 28px 0; max-width: 960px; overflow-x: auto; }
+.diagram svg { width: 100%; min-width: 720px; height: auto; display: block; }
+.dg-box rect { fill: none; stroke: color-mix(in srgb, var(--text) 55%, transparent); stroke-width: 1; }
+.dg-box line { stroke: var(--line); }
+.dg-soft rect { stroke: var(--line); stroke-dasharray: 3 3; }
+.dg-box text { fill: var(--text); font: 13px var(--mono); }
+.dg-box .dg-name { font: 13px var(--pixel); fill: var(--amber); }
+.dg-small { fill: var(--dim); font: 11px var(--mono); }
+.dg-box .dg-small { fill: var(--dim); font: 11px var(--mono); }
+.dg-lane { fill: var(--dim); font: 11px var(--pixel); }
+.dg-divider { stroke: var(--amber-dim); stroke-dasharray: 2 6; }
+.dg-line { fill: none; stroke: var(--text); stroke-width: 1.2; }
+.dg-read { stroke-dasharray: 5 4; }
+.dg-head { fill: var(--text); }
+.dg-hollow { fill: var(--night); stroke: var(--text); stroke-width: 1.2; }
+.dg-box { transition: opacity .25s ease; }
+.diagram svg:hover .dg-box { opacity: .45; }
+.diagram svg .dg-box:hover { opacity: 1; }
+.diagram svg .dg-box:hover rect { stroke: var(--amber); }
+
+/* log */
+.log { list-style: none; padding: 0; }
+.log li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; margin-bottom: 12px; }
+.log time { font: 12px/1.9 var(--pixel); color: var(--dim); }
+
+/* listen */
+.audio { margin: 0 0 1.4rem; }
+.audio figcaption { margin: 0 0 .5rem; color: var(--text); }
+.audio audio { width: 100%; max-width: 34rem; display: block; filter: invert(.9) hue-rotate(180deg) sepia(.25) saturate(.8); opacity: .85; }
+.audio:hover audio { opacity: 1; }
+
+/* hidden ninth life */
+.sec[hidden] { display: none; }
+.after-hours { --eye: #ff4f9a; }
+
+.colophon { margin-top: 40px; padding-top: 24px; font: 11px/1.9 var(--pixel); color: var(--dim); }
+.colophon::before { content: ""; display: block; height: 10px; margin-bottom: 18px; background: radial-gradient(circle, #2a2d4a 1.3px, transparent 1.8px) 0 50% / 18px 10px repeat-x; }
+.colophon p { margin: 0; }
+.morning { color: var(--amber); }
+
+/* paw cursor on links + lanes, and a paw print where you click */
+.paw a, .lane { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='%23ffb547'%3E%3Cellipse cx='12' cy='16' rx='5' ry='4'/%3E%3Ccircle cx='5' cy='10' r='2'/%3E%3Ccircle cx='9.5' cy='6.5' r='2'/%3E%3Ccircle cx='14.5' cy='6.5' r='2'/%3E%3Ccircle cx='19' cy='10' r='2'/%3E%3C/g%3E%3C/svg%3E") 12 12, pointer; }
+.pawprint { position: fixed; width: 18px; height: 18px; margin: -9px 0 0 -9px; pointer-events: none; z-index: 50; opacity: .55; animation: paw 1.1s ease-out forwards; }
+.pawprint svg { width: 100%; height: 100%; fill: var(--paw, var(--amber)); }
+@keyframes paw { from { transform: scale(.6) rotate(var(--rot, 0deg)); } 30% { transform: scale(1) rotate(var(--rot, 0deg)); opacity: .55; } to { transform: scale(1) rotate(var(--rot, 0deg)); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal .body, .eye, .shots img { transition: none !important; }
+  .pawprint { display: none; }
+}
+@media print {
+  .reveal, .sec .reveal { grid-template-rows: 1fr !important; }
+  .reveal .body { opacity: 1 !important; transform: none !important; }
+  #play, .lane-tools { display: none; }
+}
+
+/* ---------------- small screens ---------------- */
+@media (max-width: 720px) {
+  body { font-size: 17px; }
+  main { padding: 48px 16px 40px; }
+  .lane { grid-template-columns: 38px 40px minmax(0, 1fr); padding: 14px 0; }
+  .lane .hint { display: none; }
+  .reveal .body { padding: 2px 0 34px 0; }
+  .reveal .body.shots { grid-template-columns: 1fr; }
+  .quick { gap: 6px 14px; top: 76px; left: 16px; right: 16px; transform: none; flex-wrap: wrap; justify-content: center; }
+  .quick a { white-space: nowrap; }
+  .down .long { display: none; }
+  .answers { grid-template-columns: 1fr; }
+  .answers dt { line-height: 1.4; margin-top: 6px; }
+  .keys th { white-space: normal; }
+  .keys { font-size: 15px; }
+  .tagline { bottom: 12%; }
+  .toast { bottom: calc(12% + 52px); }
+  .whisper { bottom: 44px; right: 16px; }
+}
+
+/* words float above the curtains */
+.tagline, .counter, .whisper, .toast, .down { z-index: 2; }
+.instant .reveal, .instant .reveal .body { transition: none !important; }

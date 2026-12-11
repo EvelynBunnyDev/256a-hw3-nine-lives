@@ -1,0 +1,13 @@
+# nine lives v1 — one row per cat, 16 steps, 0 = rest
+# the first set: half-time future bass, the one in the demo video
+bpm 150
+prog 0
+kick 4 0 0 0 0 0 0 0 0 0 3 0 0 0 0 0
+hat 1 0 3 0 1 0 3 1 1 0 3 0 1 0 4 0
+clap 0 0 0 0 0 0 0 0 4 0 0 0 0 0 0 0
+bass 1 0 0 0 0 0 1 0 0 0 8 0 0 0 6 0
+chords 2 0 0 1 0 0 1 0 0 0 1 0 4 0 0 0
+mew 5 0 0 3 0 0 5 0 8 0 7 0 5 0 3 0
+chip 0 0 1 0 0 0 3 0 0 0 1 0 0 0 4 0
+old 1 0 0 5 0 0 3 0 8 0 0 5 0 0 3 0
+awake 1 0 0 0 0 0 0 0

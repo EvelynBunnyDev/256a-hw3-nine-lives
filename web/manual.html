@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nine lives — user manual</title>
+<meta name="description" content="user manual for nine lives, a chuck/chugl step sequencer for cats who rave. music 256a hw3, ccrma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+  /* self-contained so it also reads fine from inside the zip */
+  :root {
+    --night: #0b0d1a; --night-2: #12152a; --line: #262a45; --text: #e8e2d2; --dim: #8b8aa3;
+    --amber: #ffb547; --pixel: "Silkscreen", ui-monospace, Menlo, monospace;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, serif; --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    color-scheme: dark;
+  }
+  @media print { :root { --night: #fff; --night-2: #f4f1ea; --line: #ccc; --text: #111; --dim: #555; --amber: #8a4b00; } .noprint { display: none; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--night); color: var(--text); font: 400 18px/1.6 var(--serif); }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 16px 5rem; }
+  a { color: var(--amber); text-underline-offset: 3px; }
+  h1 { font: 400 28px/1.2 var(--pixel); letter-spacing: .02em; margin: 0 0 .25rem; }
+  h2 { font: 400 15px/1.3 var(--pixel); letter-spacing: .04em; color: var(--amber); margin: 3rem 0 .75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 1.75rem 0 .4rem; }
+  .sub { color: var(--dim); margin: 0 0 2rem; }
+  p, li { max-width: 65ch; }
+  code, pre { font: 14px/1.5 var(--mono); }
+  pre { background: var(--night-2); border: 1px solid var(--line); padding: .8rem 1rem; overflow-x: auto; border-radius: 3px; }
+  kbd { font: 12px/1 var(--pixel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 2px 5px 1px; white-space: nowrap; }
+  table { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; font-size: 16px; }
+  th, td { text-align: left; vertical-align: top; padding: .45rem .6rem .45rem 0; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; white-space: nowrap; }
+  td:first-child, th:first-child { width: 34%; }
+  .toc { columns: 2; column-gap: 2rem; padding-left: 1.2rem; font-size: 16px; }
+  .note { color: var(--dim); font-size: 16px; }
+  .back { font: 12px var(--pixel); }
+  @media (max-width: 560px) { .toc { columns: 1; } td:first-child, th:first-child { width: auto; } th { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<p class="back noprint"><a href="index.html">← back to the project page</a></p>
+<h1>nine lives</h1>
+<p class="sub">user manual · a sequencer for cats who rave · music 256a hw3, ccrma · v1.0, december 2026</p>
+
+<ol class="toc">
+  <li><a href="#install">install + run</a></li>
+  <li><a href="#screen">what you're looking at</a></li>
+  <li><a href="#steps">making a pattern</a></li>
+  <li><a href="#cats">the eight cats</a></li>
+  <li><a href="#values">what a paw's height means</a></li>
+  <li><a href="#tricks">performing</a></li>
+  <li><a href="#lives">the nine lives</a></li>
+  <li><a href="#night">how a night unfolds</a></li>
+  <li><a href="#keys">every key</a></li>
+  <li><a href="#files">saving, sets + recording</a></li>
+  <li><a href="#perform">a 2-minute performance</a></li>
+  <li><a href="#trouble">troubleshooting</a></li>
+</ol>
+
+<h2 id="install">1 · install + run</h2>
+<ol>
+  <li>Install <strong>ChucK 1.5.5 or newer</strong> from <a href="https://chuck.stanford.edu/release/">chuck.stanford.edu/release</a>. ChuGL (graphics) and the Bitcrusher chugin come with it. You don't need to install anything else.</li>
+  <li>Unzip <code>nine-lives-code.zip</code>. You get a folder called <code>nine-lives/</code>.</li>
+  <li>In a terminal:
+<pre><code>cd nine-lives
+chuck main.ck</code></pre></li>
+  <li>Turn the sound up, then press <kbd>f</kbd> for fullscreen.</li>
+</ol>
+<p>To watch it play itself instead, run:</p>
+<pre><code>chuck main.ck:auto              # the "nine lives" set, ~2 minutes
+chuck main.ck:auto:kowloon      # the second set, "kowloon express"
+chuck main.ck:auto:jingle       # jingle bells, with the controls turned live
+chuck main.ck:auto:rec          # ...and record the audio to a .wav
+chuck main.ck:auto:shots        # ...and save screenshots into shots/</code></pre>
+<p class="note">Tested on macOS with chuck 1.5.5.6, CoreAudio, on a 1280×800 window and in fullscreen. The layout adapts to any aspect ratio.</p>
+
+<h2 id="screen">2 · what you're looking at</h2>
+<p>You're inside a room in Hong Kong at night, looking out of a window. The cats sit on the windowsill. Behind them is the harbour: Victoria Peak, IFC, the Bank of China tower, Central Plaza, ICC across the water, and the observation wheel.</p>
+<ul>
+  <li><strong>Cats = tracks.</strong> The eight cats on the sill are eight tracks.</li>
+  <li><strong>Paw prints = steps.</strong> The floor below the sill has one lane of 16 paw prints for each cat (one bar of 16th notes). The two little dots at the left of a lane are the eyes of the cat it belongs to.</li>
+  <li><strong>Eyes = sound.</strong> A cat's eyes glow only while it's making sound, and the glow fades exactly as the note does. Nothing else in the scene glows.</li>
+  <li><strong>The column of light</strong> sweeping across the floor is the playhead.</li>
+  <li><strong>The moon</strong> is the build-up meter. It fills from crescent to full as the night builds. The number under it is the tempo.</li>
+  <li><strong>The wheel</strong> turns with the tempo, and its cabins brighten on the kick.</li>
+  <li><strong>The corner text.</strong> Top-left shows where and when you are ("hong kong · 1 am"). The time moves through the night. Bottom-right shows how many of the nine lives you've found (<code>n/9</code>). Hover over the counter for a hint.</li>
+</ul>
+
+<h2 id="steps">3 · making a pattern</h2>
+<table>
+  <tr><th>click a paw print</th><td>Turns that step on or off. You hear it immediately, and the step itself plays on the grid.</td></tr>
+  <tr><th>drag across paws</th><td>Paints steps on, or off if you started on a lit paw.</td></tr>
+  <tr><th>scroll over a lit paw</th><td>Raises or lowers its value. The paw moves up or down in its lane (see section 5).</td></tr>
+  <tr><th>right-click a paw</th><td>Clears the step.</td></tr>
+  <tr><th>click an awake cat</th><td>Plays that cat's voice once.</td></tr>
+  <tr><th>scroll on an awake cat</th><td>Changes its <strong>voice</strong> (see section 4). Cats with only one voice tell you so.</td></tr>
+  <tr><th><kbd>[</kbd> <kbd>]</kbd></th><td><strong>Phrase length</strong>, 1–4 bars. New bars start as a copy of the last one. The floor always shows, and edits, the bar being played; the moon's label shows "bar 2/4".</td></tr>
+</table>
+<p>A lane only appears once its cat is awake. When a cat wakes up it brings a starter groove, which you can edit freely.</p>
+
+<h2 id="cats">4 · the eight cats</h2>
+<table>
+  <tr><th>cat</th><td><strong>voice</strong> (all synthesized in ChucK)</td></tr>
+  <tr><th>big orange tabby</th><td><strong>kick</strong>. A sine wave falling from 150 to 45 Hz, plus a 2 ms click. Every kick also ducks the melodic cats (the sidechain "pump").</td></tr>
+  <tr><th>tiny kitten</th><td><strong>hat</strong>. High-passed noise. Value 4 is an open hat.</td></tr>
+  <tr><th>tuxedo</th><td><strong>clap</strong>. Three noise bursts plus a short tonal body, with reverb.</td></tr>
+  <tr><th>black cat</th><td><strong>bass</strong>. Saw plus a square sub, with a filter envelope. During the drop it wobbles in 8th notes.</td></tr>
+  <tr><th>white fluffy cat</th><td><strong>chords</strong>. A 5-voice supersaw (7 detuned saws per note) in 9th-chord voicings.</td></tr>
+  <tr><th>siamese</th><td><strong>mew choir</strong>. A sung "meow": a saw wave through two moving formants, vowel i → a → u, scooping into the note and falling off at the end. Its mouth moves with the sound: the jaw follows the first formant and the lips follow the second.</td></tr>
+  <tr><th>8-bit cat (square)</th><td><strong>chip</strong>. A pulse-wave arpeggio of the current chord.</td></tr>
+  <tr><th>old cat (asleep)</th><td><strong>rhodes + purr</strong>. Only wakes at dawn. It plays an electric piano over a purr: low noise pulsing about 24 times a second.</td></tr>
+</table>
+<p><strong>Second voices.</strong> Scroll on a cat to switch: the kitten plays <em>hat</em> or <em>sleigh bells</em> (a fistful of tiny jingles), the siamese sings <em>meow</em> or plays a <em>glockenspiel</em> (four inharmonic partials, like a struck metal bar), and the 8-bit cat plays its <em>chip</em> arp or a <em>music box</em>.</p>
+<p class="note">Everything is in F. The chords change every bar over a four-bar phrase (night: B♭maj9 – C9 – Am9 – Dm9). Pitched cats play scale degrees counted from the current chord, so every note fits the harmony. You can't play a wrong note, only a less interesting one.</p>
+
+<h2 id="values">5 · what a paw's height means</h2>
+<p>One rule applies to every lane: <strong>a higher paw means more.</strong></p>
+<table>
+  <tr><th>kick · hat · clap</th><td>Velocity 1–4 (for the hat, 4 = open hat)</td></tr>
+  <tr><th>bass · mew · old cat</th><td>Scale degree 1–8 above the current chord's root (1 = root, 3 = third, 5 = fifth, 8 = octave)</td></tr>
+  <tr><th>chords</th><td>1 stab · 2 held · 3 stab an octave up · 4 slow swell</td></tr>
+  <tr><th>chip</th><td>Arp shape: 1 up · 2 down · 3 up-down · 4 octave jumps</td></tr>
+</table>
+
+<h2 id="tricks">6 · performing</h2>
+<table>
+  <tr><th>scroll on the moon, or <kbd>↑</kbd> <kbd>↓</kbd></th><td>Tempo, 60–200 bpm (default 150, written half-time).</td></tr>
+  <tr><th>hold <kbd>l</kbd> and move the mouse</th><td><strong>Laser pointer.</strong> Every cat watches the red dot. Its left–right position sets the master low-pass filter (left = muffled, right = open). Let go and the cats pounce: the filter snaps open. This is your build-up tool.</td></tr>
+  <tr><th>press and hold a cat</th><td><strong>Making biscuits.</strong> This is the slow pushing motion cats make with their front paws when they're content (it looks like kneading dough). The longer you hold, the harder the sidechain pumps, and the whole mix breathes with the kick. Let go and it eases back.</td></tr>
+  <tr><th>double-click the sky</th><td><strong>Zoomies.</strong> The drums play their lane at double speed, and a second, faster playhead appears over them. Double-click again to go back.</td></tr>
+  <tr><th>type <kbd>m</kbd><kbd>e</kbd><kbd>o</kbd><kbd>w</kbd></th><td>The siamese walks in, and its lane is a vocal lead.</td></tr>
+  <tr><th>click the plant on the sill</th><td><strong>Catnip.</strong> For one four-bar phrase you get a bitcrushed, pitch-wobbling mix, a violet sky and brighter neon.</td></tr>
+  <tr><th><kbd>space</kbd></th><td>Pause or play.</td></tr>
+</table>
+
+<h2 id="lives">7 · the nine lives</h2>
+<p>Each life is a mechanic and a section of the song. You find them by playing. If you're in a hurry, <kbd>tab</kbd> wakes every cat and unlocks lives 1–7. Each discovery shows its name and the counter goes up.</p>
+<ol>
+  <li><strong>doors open.</strong> You start with one pair of eyes. Click the floor in front of that cat.</li>
+  <li><strong>someone's awake.</strong> Some of the darkness has eyes that peek open now and then. Click them to wake the cat.</li>
+  <li><strong>laser pointer.</strong> Hold <kbd>l</kbd>.</li>
+  <li><strong>making biscuits.</strong> Hold a cat.</li>
+  <li><strong>zoomies.</strong> Double-click the sky.</li>
+  <li><strong>mew choir.</strong> Type <code>meow</code>.</li>
+  <li><strong>catnip.</strong> Click the plant.</li>
+  <li><strong>the drop.</strong> Wake six cats and the moon starts filling, one step per bar (faster while the laser is on). When it's full, you get one bar of only eyes, then sixteen bars of open supersaws and a wobbling bass.</li>
+  <li><strong>dawn.</strong> After the drop, or press <kbd>d</kbd>. The sky turns pastel, the chords turn wistful (a borrowed minor iv), and the old cat wakes to play over its purr. The others fall asleep one per bar, drums last. Each sleeping cat is a track fading out. Then it's morning: <code>9/9</code>.</li>
+</ol>
+
+<h2 id="night">8 · how a night unfolds</h2>
+<p>A night has five acts. Acts only change on a bar line, so transitions always land on the beat.</p>
+<table>
+  <tr><th>night</th><td>Building. Wake cats, write patterns, use the tricks. The moon fills once six cats are awake.</td></tr>
+  <tr><th>break</th><td>One bar. Silent and dark, with only the eyes still keeping time.</td></tr>
+  <tr><th>drop</th><td>16 bars. A pink flash at the horizon, the curtains catch a gust, the full moon glows.</td></tr>
+  <tr><th>dawn</th><td>About 10 bars. Two bars of the morning coming in, then one cat falls asleep per bar, and the old cat last.</td></tr>
+  <tr><th>morning</th><td>Everyone's asleep and the purr fades away. Press <kbd>n</kbd> for another night. You keep your patterns and start again from one pair of eyes.</td></tr>
+</table>
+
+<h2 id="keys">9 · every key</h2>
+<table>
+  <tr><th><kbd>space</kbd></th><td>play / pause</td></tr>
+  <tr><th><kbd>↑</kbd> <kbd>↓</kbd></th><td>tempo ±5 bpm</td></tr>
+  <tr><th><kbd>l</kbd> (hold)</th><td>laser pointer</td></tr>
+  <tr><th><kbd>m</kbd> <kbd>e</kbd> <kbd>o</kbd> <kbd>w</kbd></th><td>the siamese</td></tr>
+  <tr><th><kbd>s</kbd> / <kbd>o</kbd></th><td>save / load <code>nine-lives.txt</code> (next to <code>main.ck</code>)</td></tr>
+  <tr><th><kbd>r</kbd></th><td>start / stop recording <code>nine-lives-take-N.wav</code></td></tr>
+  <tr><th><kbd>p</kbd></th><td>screenshot into <code>shots/</code></td></tr>
+  <tr><th><kbd>f</kbd></th><td>fullscreen on / off</td></tr>
+  <tr><th><kbd>h</kbd></th><td>help overlay (click anywhere to close)</td></tr>
+  <tr><th><kbd>[</kbd> <kbd>]</kbd></th><td>phrase length 1–4 bars</td></tr>
+  <tr><th><kbd>d</kbd></th><td>skip to dawn</td></tr>
+  <tr><th><kbd>n</kbd></th><td>a new night</td></tr>
+  <tr><th><kbd>tab</kbd></th><td>wake everyone, unlock lives 1–7, nearly fill the moon</td></tr>
+</table>
+
+<h2 id="files">10 · saving, sets + recording</h2>
+<p><kbd>s</kbd> writes <code>nine-lives.txt</code>, a plain text file you can edit by hand:</p>
+<pre><code># nine lives v1 — one row per cat, 16 steps, 0 = rest
+bpm 150
+prog 0
+kick 4 0 0 0 0 0 0 0 0 0 3 0 0 0 0 0
+hat 1 0 3 0 1 0 3 1 1 0 3 0 1 0 4 0
+...
+old 1 0 0 5 0 0 3 0 8 0 0 5 0 0 3 0
+awake 1 1 1 1 1 0 1 0</code></pre>
+<ul>
+  <li>Each cat line holds 16 values. 0 is a rest; for the other values see section 5.</li>
+  <li><code>prog</code> picks the progression: 0 = B♭–C–Am–Dm (night), 1 = Dm–B♭–F–C, 2 = F–F–B♭–C (for written tunes).</li>
+  <li><code>length</code> is the phrase length in bars; each cat line then holds 16 × length values.</li>
+  <li><code>voice hat 1</code> picks a cat's second voice. <code>absolute mew</code> makes that cat's values plain degrees of F major (1 = F … 8 = F an octave up), so you can write a melody that ignores the chords.</li>
+  <li><code>awake</code> lists which cats are up.</li>
+</ul>
+<p><strong>Sets</strong> are saved nights in <code>sets/</code>. Two ship with the project:</p>
+<ul>
+  <li><code>nine-lives.txt</code>: the set in the video. 150 bpm, half-time future bass.</li>
+  <li><code>jingle</code> (built into the autopilot): Jingle Bells, James Lord Pierpont, 1857, public domain. A four-bar melody for the glockenspiel, with sleigh bells and a music box, and a Christmas tree across the harbour.</li>
+  <li><code>kowloon.txt</code>, "kowloon express": 160 bpm, four-on-the-floor, octave-bouncing bass, stuttered meows. It's an original written in the spirit of Ninajirachi's bright, glitchy club pop. It isn't a cover and uses none of her melodies.</li>
+</ul>
+<p>To play a set: <code>chuck main.ck:auto:kowloon</code>. To make your own, press <kbd>s</kbd>, copy <code>nine-lives.txt</code> into <code>sets/</code> under a new name, then run <code>chuck main.ck:auto:&lt;name&gt;</code>.</p>
+<p><strong>Recording:</strong> <kbd>r</kbd> taps the master output after the limiter into a 16-bit wav, so you get a clean soundtrack to pair with screen footage.</p>
+
+<h2 id="perform">11 · a 2-minute performance</h2>
+<p>This is the arc the demo video follows. It's also what <code>chuck main.ck:auto</code> plays.</p>
+<ol>
+  <li><strong>0:00</strong> One pair of eyes. Click step 1 and step 11 in the kick lane.</li>
+  <li><strong>0:08–0:23</strong> Wake the cats one at a time: kitten, tuxedo, black cat, white cat, 8-bit cat.</li>
+  <li><strong>0:21</strong> Scroll a couple of paws up to change the melody.</li>
+  <li><strong>0:26</strong> Type <code>meow</code>.</li>
+  <li><strong>0:31</strong> Hold <kbd>l</kbd> and sweep the laser slowly from left to right, then let go: pounce.</li>
+  <li><strong>0:40</strong> Hold the white cat for three seconds (biscuits).</li>
+  <li><strong>~0:45</strong> The moon fills. One bar of eyes, then the drop.</li>
+  <li><strong>drop +4 bars</strong> Double-click the sky (zoomies). Two bars later, double-click again.</li>
+  <li><strong>drop +7 bars</strong> Click the plant (catnip).</li>
+  <li><strong>~1:15</strong> Dawn. Let them fall asleep. Stop on "good morning".</li>
+</ol>
+
+<h2 id="trouble">12 · troubleshooting</h2>
+<table>
+  <tr><th>no sound</th><td>Check your output device and volume. ChucK uses the system default device; run <code>chuck --probe</code> to list devices.</td></tr>
+  <tr><th>"undefined type" or import errors</th><td>Run <code>chuck main.ck</code> from inside the <code>nine-lives/</code> folder, with ChucK 1.5.5 or newer. Older versions don't support <code>@import</code>.</td></tr>
+  <tr><th>the window is black</th><td>ChuGL needs a GPU with Metal / Vulkan / DX12. Update ChucK, and close other GPU-heavy apps.</td></tr>
+  <tr><th>audio crackles</th><td>Close other apps. Running fullscreen at a lower resolution also helps.</td></tr>
+  <tr><th>"nothing saved yet"</th><td>Press <kbd>s</kbd> once before <kbd>o</kbd>.</td></tr>
+  <tr><th>typing meow loaded a pattern</th><td>It shouldn't: <kbd>o</kbd> is ignored while you're typing "meow".</td></tr>
+</table>
+
+<p class="note" style="margin-top:3rem">nine lives · evelyn song · music 256a, ccrma, stanford, fall 2026 · made with chuck + chugl</p>
+</main>
+</body>
+</html>
