@@ -1,4 +1,4 @@
-# nine lives v1 — one row per cat, 16 steps, 0 = rest
+# nine lives v1: one row per cat, 16 steps, 0 = rest
 # the second set, "kowloon express": an original written in the spirit of
 # bright, glitchy australian club pop (think ninajirachi's palette, not her
 # notes): four-on-the-floor, busy hats, octave-bouncing bass, stuttered vocal chops.

@@ -1,4 +1,4 @@
-/* nine lives — the page's own little toy.
+/* nine lives: the page's own little toy.
    the page has nine lives too. none of them are required: everything a grader needs is in the
    plain document below the roof. audio starts only after a click / key press.
    vanilla js, no dependencies. */
@@ -67,7 +67,7 @@
     var ph = document.createElement("div");
     ph.className = "ph" + (img.closest(".sketch") ? " ph-sketch" : "");
     var src = img.getAttribute("src") || "";
-    ph.textContent = "[ " + src.split("/").pop() + " — not added yet ]";
+    ph.textContent = "[ " + src.split("/").pop() + " · coming soon ]";
     ph.setAttribute("role", "img");
     ph.setAttribute("aria-label", img.alt + " (image not added yet)");
     img.replaceWith(ph);

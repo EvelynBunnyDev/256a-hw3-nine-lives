@@ -225,7 +225,7 @@ public class Sequencer
     {
         FileIO f;
         if( !f.open( path, FileIO.WRITE ) ) { <<< "[nine lives] can't write", path >>>; return; }
-        f <= "# nine lives v1 — one row per cat, 16 steps, 0 = rest" <= IO.newline();
+        f <= "# nine lives v1: one row per cat, 16 steps, 0 = rest" <= IO.newline();
         f <= "bpm " <= clock.bpm <= IO.newline();
         f <= "prog " <= harmony.prog <= IO.newline();
         f <= "length " <= length <= IO.newline();

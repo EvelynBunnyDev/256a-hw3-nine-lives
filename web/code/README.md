@@ -1,4 +1,4 @@
-# nine lives — a sequencer for cats who rave
+# nine lives: a sequencer for cats who rave
 
 Music 256A (CCRMA, Stanford) · HW3 "Interactive AudioVisual Music Sequencer" · Evelyn Song
 

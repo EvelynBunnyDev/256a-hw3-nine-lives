@@ -1,4 +1,4 @@
-/* nine lives — lanes.
+/* nine lives: lanes.
    the document is the floor under the sill: every section is a cat's lane.
    a lane's header is a pair of closed eyes and a plain label; click it and the eyes open,
    a small note sounds (the eyes glow only while it does), and the section fades in.
@@ -114,7 +114,7 @@
     if (morning && morning.hidden !== !all) morning.hidden = !all;
   }
 
-  // open everything (for graders, and for printing) — a quick arpeggio up the floor
+  // open everything (for graders, and for printing): a quick arpeggio up the floor
   if (allBtn) allBtn.addEventListener("click", function () {
     var v = visible(), all = v.every(function (s) { return s.classList.contains("open"); });
     v.forEach(function (s, i) {
