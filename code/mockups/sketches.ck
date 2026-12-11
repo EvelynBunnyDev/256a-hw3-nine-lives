@@ -87,10 +87,10 @@ fun void ring( GGen p, float r, float w, vec3 c, float z )
     GLines l --> p; l.positions( pts ); l.width( w ); l.color( c ); l.posZ( z );
 }
 
-// ---- a · eyes in the dark ---------------------------------------------------------
+// ---- a, eyes in the dark ---------------------------------------------------------
 fun void sketchA()
 {
-    label( "a · eyes in the dark", -HW + 0.45, 4.45, 0.30, 0.9, 1 );
+    label( "a, eyes in the dark", -HW + 0.45, 4.45, 0.30, 0.9, 1 );
     label( "rows are cats. columns are 16 steps. the flashlight is the playhead.", -HW + 0.45, 3.95, 0.17, 0.55, 1 );
 
     -4.3 => float x0; 0.68 => float dx; 3.0 => float y0; 0.82 => float dy;
@@ -121,10 +121,10 @@ fun void sketchA()
     GMesh moon; Mk.circle( scene, 0.42, Mk.mat( Col.hex( 0xd9d2b4 ) ) ) @=> moon; moon.pos( @(5.6, 4.25, 0) );
 }
 
-// ---- b · rooftop turntable ----------------------------------------------------------
+// ---- b, rooftop turntable ----------------------------------------------------------
 fun void sketchB()
 {
-    label( "b · rooftop turntable", -HW + 0.45, 4.45, 0.30, 0.9, 1 );
+    label( "b, rooftop turntable", -HW + 0.45, 4.45, 0.30, 0.9, 1 );
     label( "radius is the track. angle is the step.", -HW + 0.45, 3.95, 0.17, 0.55, 1 );
     label( "rotation is the tempo.", -HW + 0.45, 3.62, 0.17, 0.55, 1 );
 
@@ -175,10 +175,10 @@ fun void sketchB()
     label( "drop a cat on a ring to add a step.", -HW + 0.45, -4.5, 0.15, 0.45, 1 );
 }
 
-// ---- c · cat tower -------------------------------------------------------------------
+// ---- c, cat tower -------------------------------------------------------------------
 fun void sketchC()
 {
-    label( "c · cat tower", -HW + 0.45, 4.45, 0.30, 0.9, 1 );
+    label( "c, cat tower", -HW + 0.45, 4.45, 0.30, 0.9, 1 );
     label( "height is pitch. the jump arc is the note length.", -HW + 0.45, 3.95, 0.17, 0.55, 1 );
     label( "gravity is the tempo.", -HW + 0.45, 3.62, 0.17, 0.55, 1 );
 

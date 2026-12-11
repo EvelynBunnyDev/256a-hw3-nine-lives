@@ -51,10 +51,10 @@
     document.querySelectorAll(".video[data-youtube]").forEach(function (v) {
       var id = (v.getAttribute("data-youtube") || "").trim();
       if (!id) return;
-      var fallback = v.querySelector("video");
+      var fallback = v.querySelector("img");
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0";
-      f.title = (fallback && fallback.getAttribute("aria-label")) || "nine lives";
+      f.title = (fallback && fallback.getAttribute("alt").replace(". watch on youtube", "")) || "nine lives";
       f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
       f.loading = "lazy";
@@ -67,7 +67,7 @@
     var ph = document.createElement("div");
     ph.className = "ph" + (img.closest(".sketch") ? " ph-sketch" : "");
     var src = img.getAttribute("src") || "";
-    ph.textContent = "[ " + src.split("/").pop() + " · coming soon ]";
+    ph.textContent = "[ " + src.split("/").pop() + ", coming soon ]";
     ph.setAttribute("role", "img");
     ph.setAttribute("aria-label", img.alt + " (image not added yet)");
     img.replaceWith(ph);
@@ -101,7 +101,7 @@
     found.push(n);
     save("ninelives.found", found);
     renderCounter(true);
-    toast(found.length + "/9 · " + LIVES[n]);
+    toast(found.length + "/9, " + LIVES[n]);
     if (n === 9) revealAfterHours(true);
     return true;
   }

@@ -43,7 +43,7 @@
 <main>
 <p class="back noprint"><a href="index.html">← back to the project page</a></p>
 <h1>nine lives</h1>
-<p class="sub">user manual · a sequencer for cats who rave · music 256a hw3, ccrma · v1.0, december 2026</p>
+<p class="sub">user manual, a sequencer for cats who rave, music 256a hw3, ccrma, v1.0, december 2026</p>
 
 <ol class="toc">
   <li><a href="#install">install + run</a></li>
@@ -60,7 +60,7 @@
   <li><a href="#trouble">troubleshooting</a></li>
 </ol>
 
-<h2 id="install">1 · install + run</h2>
+<h2 id="install">1, install + run</h2>
 <ol>
   <li>Install <strong>ChucK 1.5.5 or newer</strong> from <a href="https://chuck.stanford.edu/release/">chuck.stanford.edu/release</a>. ChuGL (graphics) and the Bitcrusher chugin come with it. You don't need to install anything else.</li>
   <li>Unzip <code>nine-lives-code.zip</code>. You get a folder called <code>nine-lives/</code>.</li>
@@ -77,7 +77,7 @@ chuck main.ck:auto:rec          # ...and record the audio to a .wav
 chuck main.ck:auto:shots        # ...and save screenshots into shots/</code></pre>
 <p class="note">Tested on macOS with chuck 1.5.5.6, CoreAudio, on a 1280×800 window and in fullscreen. The layout adapts to any aspect ratio.</p>
 
-<h2 id="screen">2 · what you're looking at</h2>
+<h2 id="screen">2, what you're looking at</h2>
 <p>You're inside a room in Hong Kong at night, looking out of a window. The cats sit on the windowsill. Behind them is the harbour: Victoria Peak, IFC, the Bank of China tower, Central Plaza, ICC across the water, and the observation wheel.</p>
 <ul>
   <li><strong>Cats = tracks.</strong> The eight cats on the sill are eight tracks.</li>
@@ -86,10 +86,10 @@ chuck main.ck:auto:shots        # ...and save screenshots into shots/</code></pr
   <li><strong>The column of light</strong> sweeping across the floor is the playhead.</li>
   <li><strong>The moon</strong> is the build-up meter. It fills from crescent to full as the night builds. The number under it is the tempo.</li>
   <li><strong>The wheel</strong> turns with the tempo, and its cabins brighten on the kick.</li>
-  <li><strong>The corner text.</strong> Top-left shows where and when you are ("hong kong · 1 am"). The time moves through the night. Bottom-right shows how many of the nine lives you've found (<code>n/9</code>). Hover over the counter for a hint.</li>
+  <li><strong>The corner text.</strong> Top-left shows where and when you are ("hong kong, 1 am"). The time moves through the night. Bottom-right shows how many of the nine lives you've found (<code>n/9</code>). Hover over the counter for a hint.</li>
 </ul>
 
-<h2 id="steps">3 · making a pattern</h2>
+<h2 id="steps">3, making a pattern</h2>
 <table>
   <tr><th>click a paw print</th><td>Turns that step on or off. You hear it immediately, and the step itself plays on the grid.</td></tr>
   <tr><th>drag across paws</th><td>Paints steps on, or off if you started on a lit paw.</td></tr>
@@ -101,7 +101,7 @@ chuck main.ck:auto:shots        # ...and save screenshots into shots/</code></pr
 </table>
 <p>A lane only appears once its cat is awake. When a cat wakes up it brings a starter groove, which you can edit freely.</p>
 
-<h2 id="cats">4 · the eight cats</h2>
+<h2 id="cats">4, the eight cats</h2>
 <table>
   <tr><th>cat</th><td><strong>voice</strong> (all synthesized in ChucK)</td></tr>
   <tr><th>big orange tabby</th><td><strong>kick</strong>. A sine wave falling from 150 to 45 Hz, plus a 2 ms click. Every kick also ducks the melodic cats (the sidechain "pump").</td></tr>
@@ -116,16 +116,16 @@ chuck main.ck:auto:shots        # ...and save screenshots into shots/</code></pr
 <p><strong>Second voices.</strong> Scroll on a cat to switch: the kitten plays <em>hat</em> or <em>sleigh bells</em> (a fistful of tiny jingles), the siamese sings <em>meow</em> or plays a <em>glockenspiel</em> (four inharmonic partials, like a struck metal bar), and the 8-bit cat plays its <em>chip</em> arp or a <em>music box</em>.</p>
 <p class="note">Everything is in F. The chords change every bar over a four-bar phrase (night: B♭maj9, C9, Am9, Dm9). Pitched cats play scale degrees counted from the current chord, so every note fits the harmony. You can't play a wrong note, only a less interesting one.</p>
 
-<h2 id="values">5 · what a paw's height means</h2>
+<h2 id="values">5, what a paw's height means</h2>
 <p>One rule applies to every lane: <strong>a higher paw means more.</strong></p>
 <table>
-  <tr><th>kick · hat · clap</th><td>Velocity 1 to 4 (for the hat, 4 = open hat)</td></tr>
-  <tr><th>bass · mew · old cat</th><td>Scale degree 1 to 8 above the current chord's root (1 = root, 3 = third, 5 = fifth, 8 = octave)</td></tr>
-  <tr><th>chords</th><td>1 stab · 2 held · 3 stab an octave up · 4 slow swell</td></tr>
-  <tr><th>chip</th><td>Arp shape: 1 up · 2 down · 3 up-down · 4 octave jumps</td></tr>
+  <tr><th>kick, hat, clap</th><td>Velocity 1 to 4 (for the hat, 4 = open hat)</td></tr>
+  <tr><th>bass, mew, old cat</th><td>Scale degree 1 to 8 above the current chord's root (1 = root, 3 = third, 5 = fifth, 8 = octave)</td></tr>
+  <tr><th>chords</th><td>1 stab, 2 held, 3 stab an octave up, 4 slow swell</td></tr>
+  <tr><th>chip</th><td>Arp shape: 1 up, 2 down, 3 up-down, 4 octave jumps</td></tr>
 </table>
 
-<h2 id="tricks">6 · performing</h2>
+<h2 id="tricks">6, performing</h2>
 <table>
   <tr><th>scroll on the moon, or <kbd>↑</kbd> <kbd>↓</kbd></th><td>Tempo, 60 to 200 bpm (default 150, written half-time).</td></tr>
   <tr><th>hold <kbd>l</kbd> and move the mouse</th><td><strong>Laser pointer.</strong> Every cat watches the red dot. Its left to right position sets the master low-pass filter (left = muffled, right = open). Let go and the cats pounce: the filter snaps open. This is your build-up tool.</td></tr>
@@ -136,7 +136,7 @@ chuck main.ck:auto:shots        # ...and save screenshots into shots/</code></pr
   <tr><th><kbd>space</kbd></th><td>Pause or play.</td></tr>
 </table>
 
-<h2 id="lives">7 · the nine lives</h2>
+<h2 id="lives">7, the nine lives</h2>
 <p>Each life is a mechanic and a section of the song. You find them by playing. If you're in a hurry, <kbd>tab</kbd> wakes every cat and unlocks lives 1 to 7. Each discovery shows its name and the counter goes up.</p>
 <ol>
   <li><strong>doors open.</strong> You start with one pair of eyes. Click the floor in front of that cat.</li>
@@ -150,7 +150,7 @@ chuck main.ck:auto:shots        # ...and save screenshots into shots/</code></pr
   <li><strong>dawn.</strong> After the drop, or press <kbd>d</kbd>. The sky turns pastel, the chords turn wistful (a borrowed minor iv), and the old cat wakes to play over its purr. The others fall asleep one per bar, drums last. Each sleeping cat is a track fading out. Then it's morning: <code>9/9</code>.</li>
 </ol>
 
-<h2 id="night">8 · how a night unfolds</h2>
+<h2 id="night">8, how a night unfolds</h2>
 <p>A night has five acts. Acts only change on a bar line, so transitions always land on the beat.</p>
 <table>
   <tr><th>night</th><td>Building. Wake cats, write patterns, use the tricks. The moon fills once six cats are awake.</td></tr>
@@ -160,7 +160,7 @@ chuck main.ck:auto:shots        # ...and save screenshots into shots/</code></pr
   <tr><th>morning</th><td>Everyone's asleep and the purr fades away. Press <kbd>n</kbd> for another night. You keep your patterns and start again from one pair of eyes.</td></tr>
 </table>
 
-<h2 id="keys">9 · every key</h2>
+<h2 id="keys">9, every key</h2>
 <table>
   <tr><th><kbd>space</kbd></th><td>play / pause</td></tr>
   <tr><th><kbd>↑</kbd> <kbd>↓</kbd></th><td>tempo ±5 bpm</td></tr>
@@ -177,7 +177,7 @@ chuck main.ck:auto:shots        # ...and save screenshots into shots/</code></pr
   <tr><th><kbd>tab</kbd></th><td>wake everyone, unlock lives 1 to 7, nearly fill the moon</td></tr>
 </table>
 
-<h2 id="files">10 · saving, sets + recording</h2>
+<h2 id="files">10, saving, sets + recording</h2>
 <p><kbd>s</kbd> writes <code>nine-lives.txt</code>, a plain text file you can edit by hand:</p>
 <pre><code># nine lives v1: one row per cat, 16 steps, 0 = rest
 bpm 150
@@ -203,7 +203,7 @@ awake 1 1 1 1 1 0 1 0</code></pre>
 <p>To play a set: <code>chuck main.ck:auto:kowloon</code>. To make your own, press <kbd>s</kbd>, copy <code>nine-lives.txt</code> into <code>sets/</code> under a new name, then run <code>chuck main.ck:auto:&lt;name&gt;</code>.</p>
 <p><strong>Recording:</strong> <kbd>r</kbd> taps the master output after the limiter into a 16-bit wav, so you get a clean soundtrack to pair with screen footage.</p>
 
-<h2 id="perform">11 · a 2-minute performance</h2>
+<h2 id="perform">11, a 2-minute performance</h2>
 <p>This is the arc the demo video follows. It's also what <code>chuck main.ck:auto</code> plays.</p>
 <ol>
   <li><strong>0:00</strong> One pair of eyes. Click step 1 and step 11 in the kick lane.</li>
@@ -218,7 +218,7 @@ awake 1 1 1 1 1 0 1 0</code></pre>
   <li><strong>~1:15</strong> Dawn. Let them fall asleep. Stop on "good morning".</li>
 </ol>
 
-<h2 id="trouble">12 · troubleshooting</h2>
+<h2 id="trouble">12, troubleshooting</h2>
 <table>
   <tr><th>no sound</th><td>Check your output device and volume. ChucK uses the system default device; run <code>chuck --probe</code> to list devices.</td></tr>
   <tr><th>"undefined type" or import errors</th><td>Run <code>chuck main.ck</code> from inside the <code>nine-lives/</code> folder, with ChucK 1.5.5 or newer. Older versions don't support <code>@import</code>.</td></tr>
@@ -228,7 +228,7 @@ awake 1 1 1 1 1 0 1 0</code></pre>
   <tr><th>typing meow loaded a pattern</th><td>It shouldn't: <kbd>o</kbd> is ignored while you're typing "meow".</td></tr>
 </table>
 
-<p class="note" style="margin-top:3rem">nine lives · evelyn song · music 256a, ccrma, stanford, fall 2026 · made with chuck + chugl</p>
+<p class="note" style="margin-top:3rem">nine lives, evelyn song, music 256a, ccrma, stanford, fall 2026, made with chuck + chugl</p>
 </main>
 </body>
 </html>

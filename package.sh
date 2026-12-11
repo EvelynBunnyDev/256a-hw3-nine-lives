@@ -5,7 +5,7 @@ R=${0:A:h}
 mkdir -p $R/web/assets/screenshots $R/web/performances
 cp $R/code/shots/*.png $R/web/assets/screenshots/
 rm -f $R/web/performances/*
-cp $R/code/performances/*-web.mp4 $R/code/performances/*.m4a $R/web/performances/
+cp $R/code/performances/*.m4a $R/web/performances/
 rm -rf $R/web/code; mkdir -p $R/web/code/sets $R/web/code/tools
 cp $R/code/*.ck $R/code/README.md $R/web/code/; cp $R/code/sets/*.txt $R/web/code/sets/; cp $R/code/tools/*.swift $R/web/code/tools/
 mkdir -p $R/web/code/mockups; cp $R/code/mockups/sketches.ck $R/web/code/mockups/
