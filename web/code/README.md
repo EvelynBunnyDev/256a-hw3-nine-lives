@@ -38,7 +38,7 @@ The full user manual is `manual.html` (also on the project page). Press **h** in
   - **space** play/pause
   - **s** / **o** save/load `nine-lives.txt`
   - **r** record a wav
-  - **[** / **]** phrase length, 1–4 bars
+  - **[** / **]** phrase length, 1 to 4 bars
   - **p** screenshot
   - **f** fullscreen
   - **d** dawn
@@ -63,9 +63,9 @@ The full user manual is `manual.html` (also on the project page). Press **h** in
 
 This is the file **s** writes and **o** reads. It's plain text with one line per cat and 16 integers per line; 0 is a rest. A cell's value means:
 
-- **drums:** velocity 1–4
-- **bass / mew / old:** scale degree 1–8 above the current chord
-- **chords:** voicing 1–4 (stab / held / octave stab / swell)
-- **chip:** arp shape 1–4
+- **drums:** velocity 1 to 4
+- **bass / mew / old:** scale degree 1 to 8 above the current chord
+- **chords:** voicing 1 to 4 (stab / held / octave stab / swell)
+- **chip:** arp shape 1 to 4
 
 The last line lists which cats are awake.
